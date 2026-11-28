@@ -11,29 +11,50 @@
 #include "../Coordinator/Coordinator.h"
 #include "../../model_loader/Model.h"
 #include "../Components/TextureComponent.h"
+#include "../Components/PlayerComponent.h"
 
 extern Coordinator gCoordinator;
 
 class RenderSystem : public System {
 public:
-    void Draw(Shader& shader) {
-        for (auto entity : mEntities) {
-            auto& modelComp = gCoordinator.GetComponent<ModelComponent>(entity);
-            auto & transform = gCoordinator.GetComponent<Transform>(entity);
+    void Draw(Shader &shader, int playerID) {
+        for (auto entity: mEntities) {
+            yaw = 0.0f;
+
+            // Check if the entity has a player component
+            if (gCoordinator.HasComponent<PlayerComponent>(entity)) {
+                // If this is player, dont render the model of the owner entity
+                if (gCoordinator.GetComponent<PlayerComponent>(entity).slot == playerID) {
+                    // Skip to next iteration of entities
+                    continue;
+                }
+            }
+
+            auto &modelComp = gCoordinator.GetComponent<ModelComponent>(entity);
+            auto &transform = gCoordinator.GetComponent<Transform>(entity);
 
             unsigned int overrideDiffuseID = 0;
             if (gCoordinator.HasComponent<TextureComponent>(entity)) {
                 overrideDiffuseID = gCoordinator.GetComponent<TextureComponent>(entity).textureID;
             }
 
-            Model* model = Model::GetModel(modelComp.modelName);
+            Model *model = Model::GetModel(modelComp.modelName);
 
             if (model) {
-                model->draw(shader, transform.Position, 0.0f, transform.Scale, overrideDiffuseID);
+                model->draw(shader, transform.Position, transform.yaw, transform.Scale, overrideDiffuseID);
             }
-
         }
     }
+
+    void LoadModels() {
+        for (auto entity: mEntities) {
+            auto &modelComp = gCoordinator.GetComponent<ModelComponent>(entity);
+            Model::Load(modelComp.modelName);
+        }
+    }
+
+private:
+    float yaw = 0.0f;
 };
 
 #endif //RIDICULOENGINE_DRAWSYSTEM_H

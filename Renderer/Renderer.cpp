@@ -62,14 +62,6 @@ void Renderer::RenderObj(const std::string &name, Shader &shader, const glm::vec
     drawCalls++;
 }
 
-void Renderer::PrepareLevel(const Level &level) {
-    for (const auto &obj: level.gameObjects) {
-        LoadObj(obj.modelPath);
-    }
-    for (const auto &info: level.playerInfoList) {
-        LoadObj(info.playerModel);
-    }
-}
 
 void Renderer::Render(const GLint viewportWidth, const int playerIndex, Camera &camera,
                       std::map<std::string, Shader> &shaderMap, RenderSystem& renderSystem) {
@@ -115,24 +107,7 @@ void Renderer::Render(const GLint viewportWidth, const int playerIndex, Camera &
 
     // Multiplying matrices in the following order; I * T * R * S can then be read as S (scale) being applied to the vector first, then R (rotation) and then T (translation). We get different "behaviors" depending on what order we multiply these matrices when building them. If we were to to R * T, instead of T * R, we would get an orbiting result, because we would first translate the object away from the origin, and then rotate it around the origin as opposed to first rotating it around the origin, and then translating it away from the origin.
 
-
-    auto pos = glm::vec3(0.0f, 0.0f, 0.0f);
-    auto scale = glm::vec3(0.5f, 0.5f, 0.5f);
-
-    Shader &suzanneShader = Shader::shaderMap.at("SuzanneShader");
-
-    for (int i = 0; i < GameState::players.size(); ++i) {
-        if (playerIndex != i) {
-            pos = GameState::players[i].player->camera.Position;
-            Camera &cam = GameState::players[i].player->camera;
-            float yawDeg = glm::degrees(atan2(cam.Front.x, cam.Front.z));
-
-            scale = glm::vec3(0.5f, 0.5f, 0.5f);
-            RenderObj(LevelManager::activeLevel->playerInfoList[i].playerModel, suzanneShader, pos, yawDeg, scale);
-        }
-    }
-
     Shader &combinedShader = Shader::shaderMap.at("CombinedShader");
-    renderSystem.Draw(combinedShader);
+    renderSystem.Draw(combinedShader, playerIndex);
 
 }

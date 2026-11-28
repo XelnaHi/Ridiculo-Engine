@@ -7,6 +7,7 @@
 #include <iostream>
 #include <map>
 
+#include "../ECS/Systems/RenderSystem.h"
 #include "../GameState/GameState.h"
 #include "../Renderer/Renderer.h"
 #include "../SceneParser/SceneParser.h"
@@ -16,11 +17,22 @@ std::vector<Scene> LevelManager::scenes;
 std::map<unsigned int, Level> LevelManager::levels;
 Level *LevelManager::activeLevel;
 
-void LevelManager::SwitchLevel(unsigned int id) {
-        const Level* level = Activate(id);
-        if (!level) return;
-        Renderer::PrepareLevel(*level);
-        GameState::PlacePlayersAtStart(*level);
+void LevelManager::SwitchLevel(unsigned int id, RenderSystem &renderSystem) {
+    ClearLevel();
+    const Level *level = Activate(id);
+    if (!level) return;
+
+    renderSystem.LoadModels();
+    GameState::PlacePlayersAtStart(*level);
+}
+
+void LevelManager::ClearLevel() {
+    if (activeLevel) {
+        for (Entity e : activeLevel->entities) {
+            gCoordinator.DestroyEntity(e);
+        }
+        activeLevel->entities.clear();
+    }
 }
 
 

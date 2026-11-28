@@ -8,19 +8,27 @@
 #include <iostream>
 
 #include "../Controller/Controller.h"
+#include "../ECS/Coordinator/Coordinator.h"
 #include "../GameRules/GameRules.h"
 #include "../Player/Player.h"
-#include "../Renderer/Renderer.h"
 #include "../Levels/LevelManager.h"
+#include "../ECS/Components/PlayerComponent.h"
+#include "../ECS/Components/Transform.h"
+
+extern Coordinator gCoordinator;
 
 std::vector<PlayerSlot> GameState::players;
 
 void GameState::PlacePlayersAtStart(const Level &level) {
-    const size_t n = std::min(players.size(), level.playerInfoList.size());
-    for (size_t i = 0; i < n; ++i)
-        players[i].player->TeleportTo(level.playerInfoList[i].startPosition);
-}
+    for (Entity e : level.entities) {
+        if (!gCoordinator.HasComponent<PlayerComponent>(e)) continue;
 
+        unsigned int slot = gCoordinator.GetComponent<PlayerComponent>(e).slot;
+        if (slot < players.size()) {
+            players[slot].player->TeleportTo(gCoordinator.GetComponent<Transform>(e).Position);
+        }
+    }
+}
 
 void GameState::RemovePlayer() {
     if (players.size() < 2) {

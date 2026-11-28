@@ -8,7 +8,9 @@
 #include <string>
 #include <vector>
 #include <glm/glm.hpp>
+#include "../ECS/Entity/Entity.h"
 
+class RenderSystem;
 class Player;
 struct GameObject;
 
@@ -17,23 +19,12 @@ struct Scene {
     std::string levelFilepath;
 };
 
-struct PlayerInfo {
-    glm::vec3 startPosition;
-    std::string playerModel;
-};
-
 struct Level {
-    unsigned int ID;
+    unsigned int ID{};
     std::string levelName;
-    std::vector<GameObject> gameObjects;
-    std::vector<PlayerInfo> playerInfoList;
+    std::vector<Entity> entities;
 };
 
-struct GameObject {
-    std::string modelPath;
-    glm::vec3 position;
-    glm::vec3 scale;
-};
 
 class LevelManager {
 public:
@@ -42,7 +33,8 @@ public:
     static std::vector<Scene> scenes;
     static std::map<unsigned int, Level> levels;
     static Level* activeLevel;
-    static void SwitchLevel(unsigned int id);
+    static void SwitchLevel(unsigned int id, RenderSystem& renderSystem);
+    static void ClearLevel();
 };
 
 

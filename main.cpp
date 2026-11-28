@@ -25,7 +25,9 @@
 #include "SceneParser/SceneParser.h"
 #include "stb/stb_image.h"
 #include "../ECS/Components/ModelComponent.h"
+#include "ECS/Components/PlayerComponent.h"
 #include "ECS/Components/TextureComponent.h"
+#include "ECS/Systems/PositionSyncSystem.h"
 #include "ECS/Systems/RenderSystem.h"
 
 
@@ -128,6 +130,7 @@ int main() {
     gCoordinator.RegisterComponent<Transform>();
     gCoordinator.RegisterComponent<ModelComponent>();
     gCoordinator.RegisterComponent<TextureComponent>();
+    gCoordinator.RegisterComponent<PlayerComponent>();
 
     std::shared_ptr<PrintEntitySystem> printTagSystem = gCoordinator.RegisterSystem<PrintEntitySystem>();
 
@@ -135,24 +138,7 @@ int main() {
     signature.set(gCoordinator.GetComponentType<Tag>());
     gCoordinator.SetSystemSignature<PrintEntitySystem>(signature);
 
-    Entity testTagEntity = gCoordinator.CreateEntity();
-    gCoordinator.AddComponent(testTagEntity, Tag{"TestTag Entity"});
 
-
-    auto printPosSystem = gCoordinator.RegisterSystem<PositionSystem>();
-    Signature posSig;
-    posSig.set(gCoordinator.GetComponentType<Tag>());
-    posSig.set(gCoordinator.GetComponentType<Transform>());
-    gCoordinator.SetSystemSignature<PositionSystem>(posSig);
-
-    Entity posTagEntity = gCoordinator.CreateEntity();
-    Tag posTag("Pos Tag Entity");
-    gCoordinator.AddComponent(posTagEntity, posTag);
-    Transform pos(glm::vec3(1.0f));
-    gCoordinator.AddComponent(posTagEntity, pos);
-
-    printPosSystem->PrintPositionSystem();
-    printTagSystem->PrintUpdate();
 
     auto renderSystem = gCoordinator.RegisterSystem<RenderSystem>();
     Signature renderSig;
@@ -162,10 +148,11 @@ int main() {
     gCoordinator.SetSystemSignature<RenderSystem>(renderSig);
 
 
-
-
-
-
+    auto positionSyncSystem = gCoordinator.RegisterSystem<PositionSyncSystem>();
+    Signature posSyncSig;
+    posSyncSig.set(gCoordinator.GetComponentType<Transform>());
+    posSyncSig.set(gCoordinator.GetComponentType<PlayerComponent>());
+    gCoordinator.SetSystemSignature<PositionSyncSystem>(posSyncSig);
 
     Shader::InitShaders();
 
@@ -181,9 +168,11 @@ int main() {
 
 
     SceneParser::ParseSceneFile("Levels/sceneFormat");
-    LevelManager::SwitchLevel(0);
+    LevelManager::SwitchLevel(0, *renderSystem);
 
-    const InputSystem inputSystem(window);
+    const InputSystem inputSystem(window, *renderSystem);
+
+    printTagSystem->PrintUpdate();
 
 
     while (!glfwWindowShouldClose(window)) {
@@ -206,6 +195,8 @@ int main() {
         for (int i = 0; i < GameState::players.size(); ++i) {
             Renderer::Render(viewportWidth, i, GameState::players[i].player->camera, Shader::shaderMap, *renderSystem);
         }
+
+        positionSyncSystem->SyncPositions(deltaTime);
 
         glfwSwapBuffers(window);
         glfwPollEvents();

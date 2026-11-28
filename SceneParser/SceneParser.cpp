@@ -11,6 +11,7 @@
 #include <../Levels/LevelManager.h>
 
 #include "../ECS/Components/ModelComponent.h"
+#include "../ECS/Components/PlayerComponent.h"
 #include "../ECS/Coordinator/Coordinator.h"
 #include "../ECS/Components/Tag.h"
 #include "../ECS/Components/TextureComponent.h"
@@ -46,18 +47,15 @@ void SceneParser::ParseSceneFile(const std::string &filePath) {
 }
 
 Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath) {
-    if (LevelManager::levels.contains(id)) {
-        std::cout << "Level with ID " << id << " already exists" << std::endl;
-        return &LevelManager::levels[id];
-    }
-
     int tagId = 0;
+    int playerId = 0;
 
     std::ifstream file(levelFilepath);
     if (!file.is_open()) {
         std::cout << "Failed to load level file: " << levelFilepath << std::endl;
         return nullptr;
     }
+
     std::string line;
 
     Level level;
@@ -73,49 +71,56 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
         }
 
         if (prefix == "#M") {
+            Transform transform;
+            ModelComponent model;
             std::string texturePath;
-            GameObject go;
-            ss >> go.modelPath >> go.position.x >> go.position.y >> go.position.z >> go.scale.x >> go.scale.y >> go.
-                    scale.z >> texturePath;
-            level.gameObjects.emplace_back(go);
+
+            ss >> model.modelName >> transform.Position.x >> transform.Position.y >> transform.Position.z >> transform.
+                    Scale.x >> transform.Scale.y >> transform.Scale.z >> texturePath;
 
 
-            std::string tagName = go.modelPath.substr(0, go.modelPath.find_last_of('/')) + std::to_string(tagId);
+            Tag tag(model.modelName.substr(0, model.modelName.find_last_of('/')) + std::to_string(tagId));
 
             Entity entity = gCoordinator.CreateEntity();
 
-            gCoordinator.AddComponent(entity, Tag(tagName));
-            gCoordinator.AddComponent(entity, Transform({go.position.x, go.position.y, go.position.z},
-                                                        {go.scale.x, go.scale.y, go.scale.z}));
-            gCoordinator.AddComponent(entity, ModelComponent(go.modelPath));
+            gCoordinator.AddComponent(entity, tag);
+            gCoordinator.AddComponent(entity, transform);
+            gCoordinator.AddComponent(entity, model);
 
             if (!texturePath.empty()) {
                 size_t slash = texturePath.find_last_of('/');
                 std::string directory = texturePath.substr(0, slash);
                 std::string filename = texturePath.substr(slash + 1);
-               unsigned int texID = TextureLoader::TextureFromFile(filename.c_str(), directory);
+                unsigned int texID = TextureLoader::TextureFromFile(filename.c_str(), directory);
 
                 gCoordinator.AddComponent(entity, TextureComponent(texturePath, texID));
             }
 
 
+            level.entities.push_back(entity);
             tagId++;
         }
 
         if (prefix == "#PlayerInfo") {
-            PlayerInfo playerInfo;
+            Transform transform;
+            ModelComponent model;
 
-            ss >> playerInfo.playerModel >> playerInfo.startPosition.x >> playerInfo.startPosition.y >>
-                    playerInfo.startPosition.z;
-            level.playerInfoList.emplace_back(playerInfo);
+            ss >> model.modelName >> transform.Position.x >> transform.Position.y >>
+                    transform.Position.z >> transform.Scale.x >> transform.Scale.y >> transform.Scale.z;
+
+
+            Entity player = gCoordinator.CreateEntity();
+            level.entities.push_back(player);
+            gCoordinator.AddComponent(player, Tag("Player" + std::to_string(playerId)));
+            gCoordinator.AddComponent(player, Transform(transform));
+            gCoordinator.AddComponent(player, PlayerComponent(playerId));
+            gCoordinator.AddComponent(player, ModelComponent(model));
+
+            playerId++;
         }
     }
 
-    auto [it, inserted] = LevelManager::levels.emplace(level.ID, level);
-    if (!inserted) {
-        std::cout << "Failed to load level file: " << levelFilepath << std::endl;
-        return nullptr;
-    }
+    LevelManager::levels[level.ID] = level;
 
-    return &it->second;
+    return &LevelManager::levels[level.ID];
 }

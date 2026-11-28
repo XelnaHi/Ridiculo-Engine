@@ -9,7 +9,7 @@
 struct Transform {
     glm::vec3 Position;
     glm::vec3 Scale;
-
+    float yaw{};
 
     /* Leaving rotation out of ECS conversion because I feel I might need to think harder here
      */

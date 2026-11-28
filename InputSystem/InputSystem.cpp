@@ -3,14 +3,16 @@
 //
 #include "InputSystem.h"
 
+#include "../ECS/Systems/RenderSystem.h"
 #include "../GameState/GameState.h"
 #include "../Levels/LevelManager.h"
 
 static void key_callback(GLFWwindow *window, int key, int scancode, int action, int mods);
 
 
-InputSystem::InputSystem(GLFWwindow *window) : window(window) {
-        glfwSetKeyCallback(window, key_callback);
+InputSystem::InputSystem(GLFWwindow *window, RenderSystem &renderSystem) : window(window), renderSystem(renderSystem) {
+    glfwSetWindowUserPointer(window, this);
+    glfwSetKeyCallback(window, key_callback);
 }
 
 
@@ -18,8 +20,14 @@ bool InputSystem::IsKeyDown(const int key) const {
     return key != -1 && glfwGetKey(window, key) == GLFW_PRESS;
 }
 
+RenderSystem & InputSystem::GetRenderSystem() const {
+    return renderSystem;
+}
+
 
 static void key_callback(GLFWwindow *window, int key, int scancode, int action, int mods) {
+    auto* input = static_cast<InputSystem*>(glfwGetWindowUserPointer(window));
+
     if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
         glfwSetWindowShouldClose(window, GLFW_TRUE);
     }
@@ -31,15 +39,15 @@ static void key_callback(GLFWwindow *window, int key, int scancode, int action, 
     // }
 
     if (key == GLFW_KEY_1 && action == GLFW_PRESS) {
-        LevelManager::SwitchLevel(0);
+        LevelManager::SwitchLevel(0, input->GetRenderSystem());
     }
 
     if (key == GLFW_KEY_2 && action == GLFW_PRESS) {
-        LevelManager::SwitchLevel(1);
+        LevelManager::SwitchLevel(1, input->GetRenderSystem());
     }
 
     if (key == GLFW_KEY_3 && action == GLFW_PRESS) {
-        LevelManager::SwitchLevel(2);
+        LevelManager::SwitchLevel(2, input->GetRenderSystem());
     }
 
     if (key == GLFW_KEY_F && action == GLFW_PRESS) {

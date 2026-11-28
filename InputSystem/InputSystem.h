@@ -7,6 +7,8 @@
 #include "glad/glad.h"
 #include "GLFW/glfw3.h"
 
+class RenderSystem;
+
 struct PlayerInput {
     float moveX = 0.0f;
     float moveY = 0.0f;
@@ -18,11 +20,14 @@ struct PlayerInput {
 
 class InputSystem {
 public:
-    explicit InputSystem(GLFWwindow *window);
+    explicit InputSystem(GLFWwindow *window, RenderSystem &renderSystem);
 
     [[nodiscard]] bool IsKeyDown(int key) const;
 
+RenderSystem& GetRenderSystem() const;
+
 private:
+    RenderSystem &renderSystem;
     GLFWwindow *window;
 };
 

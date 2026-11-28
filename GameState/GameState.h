@@ -30,8 +30,7 @@ public:
     static void AddPlayer(GLFWwindow *window);
 
     static std::vector<PlayerSlot> players;
-
-    static void PlacePlayersAtStart(const Level& level);
+    static void PlacePlayersAtStart(const Level &level);
 };
 
 
