@@ -26,9 +26,11 @@
 #include "stb/stb_image.h"
 #include "../ECS/Components/ModelComponent.h"
 #include "ECS/Components/PlayerComponent.h"
+#include "ECS/Components/RotationComponent.h"
 #include "ECS/Components/TextureComponent.h"
 #include "ECS/Systems/PositionSyncSystem.h"
 #include "ECS/Systems/RenderSystem.h"
+#include "ECS/Systems/RotationSystem.h"
 
 
 void error_callback(int error, const char *description);
@@ -131,6 +133,8 @@ int main() {
     gCoordinator.RegisterComponent<ModelComponent>();
     gCoordinator.RegisterComponent<TextureComponent>();
     gCoordinator.RegisterComponent<PlayerComponent>();
+    gCoordinator.RegisterComponent<RotationComponent>();
+
 
     std::shared_ptr<PrintEntitySystem> printTagSystem = gCoordinator.RegisterSystem<PrintEntitySystem>();
 
@@ -153,6 +157,12 @@ int main() {
     posSyncSig.set(gCoordinator.GetComponentType<Transform>());
     posSyncSig.set(gCoordinator.GetComponentType<PlayerComponent>());
     gCoordinator.SetSystemSignature<PositionSyncSystem>(posSyncSig);
+
+    auto rotationSystem = gCoordinator.RegisterSystem<RotationSystem>();
+    Signature rotSysSig;
+    rotSysSig.set(gCoordinator.GetComponentType<Transform>());
+    rotSysSig.set(gCoordinator.GetComponentType<RotationComponent>());
+    gCoordinator.SetSystemSignature<RotationSystem>(rotSysSig);
 
     Shader::InitShaders();
 
@@ -191,6 +201,8 @@ int main() {
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+        rotationSystem->RotateHorizontally(deltaTime);
 
         for (int i = 0; i < GameState::players.size(); ++i) {
             Renderer::Render(viewportWidth, i, GameState::players[i].player->camera, Shader::shaderMap, *renderSystem);

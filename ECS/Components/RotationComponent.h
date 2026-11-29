@@ -1,0 +1,12 @@
+//
+// Created by Teo on 2026-11-29.
+//
+
+#ifndef RIDICULOENGINE_ROTATIONCOMPONENT_H
+#define RIDICULOENGINE_ROTATIONCOMPONENT_H
+
+struct RotationComponent {
+
+};
+
+#endif //RIDICULOENGINE_ROTATIONCOMPONENT_H

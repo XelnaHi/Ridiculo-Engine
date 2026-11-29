@@ -12,6 +12,7 @@
 
 #include "../ECS/Components/ModelComponent.h"
 #include "../ECS/Components/PlayerComponent.h"
+#include "../ECS/Components/RotationComponent.h"
 #include "../ECS/Coordinator/Coordinator.h"
 #include "../ECS/Components/Tag.h"
 #include "../ECS/Components/TextureComponent.h"
@@ -94,7 +95,9 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
                 unsigned int texID = TextureLoader::TextureFromFile(filename.c_str(), directory);
 
                 gCoordinator.AddComponent(entity, TextureComponent(texturePath, texID));
+                gCoordinator.AddComponent(entity, RotationComponent());
             }
+
 
 
             level.entities.push_back(entity);

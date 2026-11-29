@@ -77,7 +77,9 @@ add_executable(RidiculoEngine main.cpp external/glad/src/glad.c
         ECS/Systems/RenderSystem.h
         ECS/Components/TextureComponent.h
         ECS/Components/PlayerComponent.h
-        ECS/Systems/PositionSyncSystem.h)
+        ECS/Systems/PositionSyncSystem.h
+        ECS/Components/RotationComponent.h
+        ECS/Systems/RotationSystem.h)
 
 target_include_directories(RidiculoEngine PRIVATE external/glad/include external)
 target_link_libraries(RidiculoEngine PRIVATE glfw assimp::assimp)
