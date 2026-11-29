@@ -17,6 +17,8 @@ class ComponentManager {
     public:
     template <typename T>
     void RegisterComponent() {
+
+        // Get the const char array representation of the ComponentType
         const char* typeName = typeid(T).name();
 
         assert(mComponentTypes.find(typeName) == mComponentTypes.end() && "Trying to register component type more than once.");

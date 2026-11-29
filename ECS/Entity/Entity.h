@@ -9,9 +9,14 @@
 
 // An Entity is just an ID
 using Entity = unsigned int;
+
+// The amount of entities allowed to exist
 constexpr Entity MAX_ENTITIES = 5000;
 
+// Represents the components bit position in a bitset, starting at position 0
 using ComponentType = uint8_t;
+
+// Max amount of components per entity
 constexpr ComponentType MAX_COMPONENTS = 32;
 
 // The Signature represents a bitset (modern C++ equivalent of a bitfield)

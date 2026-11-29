@@ -23,7 +23,7 @@ public:
 
             // Check if the entity has a player component
             if (gCoordinator.HasComponent<PlayerComponent>(entity)) {
-                // If this is player, dont render the model of the owner entity
+                // If this is the owning player, dont render the model of the owner entity
                 if (gCoordinator.GetComponent<PlayerComponent>(entity).slot == playerID) {
                     // Skip to next iteration of entities
                     continue;

@@ -19,7 +19,11 @@ Entity EntityManager::CreateEntity() {
 
     // Take an ID from the front of the queue
     Entity id = availableEntities.front(); // Inspect the value of the first element in queue (gets a ref to it)
-    availableEntities.pop(); // Remove the first-in-line element from the queue
+
+    // Remove the first-in-line element from the queue
+    availableEntities.pop();
+
+    // Increment the amount of active entities
     ++livingEntityCount;
 
     return id;
