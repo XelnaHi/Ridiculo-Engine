@@ -204,11 +204,11 @@ int main() {
 
         rotationSystem->RotateHorizontally(deltaTime);
 
+        positionSyncSystem->SyncPositions(deltaTime);
         for (int i = 0; i < GameState::players.size(); ++i) {
             Renderer::Render(viewportWidth, i, GameState::players[i].player->camera, Shader::shaderMap, *renderSystem);
         }
 
-        positionSyncSystem->SyncPositions(deltaTime);
 
         glfwSwapBuffers(window);
         glfwPollEvents();

@@ -9,4 +9,5 @@
 struct ModelComponent {
     std::string modelName;
 };
+
 #endif //RIDICULOENGINE_MODELCOMPONENT_H

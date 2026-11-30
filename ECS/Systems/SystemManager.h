@@ -77,7 +77,7 @@ private:
     std::unordered_map<const char *, Signature> mSignatures{};
 
     // Map from system string pointer to a system pointer
-    std::unordered_map<const char *, std::shared_ptr<System> > mSystems{};
+    std::unordered_map<const char *, std::shared_ptr<System>> mSystems{};
 };
 
 #endif //RIDICULOENGINE_SYSTEMMANAGER_H

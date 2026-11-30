@@ -53,7 +53,6 @@ public:
 
     template<typename T>
     T &GetComponent(Entity entity) {
-
         // Gets the component "owned" by the supplied entity.
         return GetComponentArray<T>()->GetData(entity);
     }
@@ -95,8 +94,7 @@ private:
     std::shared_ptr<ComponentArray<T> > GetComponentArray() {
         const char *typeName = typeid(T).name();
 
-        assert(
-            mComponentTypes.find(typeName) != mComponentTypes.end() &&
+        assert(mComponentTypes.find(typeName) != mComponentTypes.end() &&
             "Component not registered before attempted usage.");
 
         return static_pointer_cast<ComponentArray<T> >(mComponentArrays[typeName]);

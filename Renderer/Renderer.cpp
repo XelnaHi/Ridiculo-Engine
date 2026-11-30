@@ -107,6 +107,8 @@ void Renderer::Render(const GLint viewportWidth, const int playerIndex, Camera &
 
     // Multiplying matrices in the following order; I * T * R * S can then be read as S (scale) being applied to the vector first, then R (rotation) and then T (translation). We get different "behaviors" depending on what order we multiply these matrices when building them. If we were to to R * T, instead of T * R, we would get an orbiting result, because we would first translate the object away from the origin, and then rotate it around the origin as opposed to first rotating it around the origin, and then translating it away from the origin.
 
+
+    // Can be considered a "render pass" - Martin
     Shader &combinedShader = Shader::shaderMap.at("CombinedShader");
     renderSystem.Draw(combinedShader, playerIndex);
 
