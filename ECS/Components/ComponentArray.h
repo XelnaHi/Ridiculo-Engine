@@ -9,6 +9,16 @@
 
 #include "../Entity/Entity.h"
 
+
+/*
+ *  The purpose of this interface is two-fold;
+ *  1: Create a shared base class to allow the ComponentManager to store a single type when registering multiple
+ *      components
+ *
+ *  2. Provide an outward-facing function that the component manager can use to further the call to RemoveData(..)
+ *      when an entity is destroyed. The CompManager holds no information regarding entity <--> index maps, which is
+ *      why this is necessary.
+ */
 class IComponentArray {
 public:
     virtual ~IComponentArray() = default;
@@ -25,7 +35,9 @@ public:
             "Component added to same entity more than once.");
 
 
-        // Put the new entry at the end and update the maps
+        /*
+         * Put the new component at the end of the comp array and update the entity <---> index maps
+         */
         // Get the prepared array position
         size_t newIndex = mSize;
 
@@ -50,12 +62,13 @@ public:
         /*
          * Copy the element from the end of the comp array and assign it to the position of the deleted elements
          * position.
+         * Update the entity <---> index maps
          */
         // Get the component position of the to-be-deleted entity
         size_t indexOfRemovedEntity = mEntityToIndexMap[entity];
 
         // Get the index of the last component in the component array
-        size_t indexOfLastElement = mSize -1;
+        size_t indexOfLastElement = mSize - 1;
 
         // Overwrite the element at the index position held by the entity to be remove with the element value from
         // the last element in the comp array.
@@ -88,14 +101,21 @@ public:
     }
 
     // Get a reference to a component object so that we can perform operations on it directly.
-    T& GetData(Entity entity) {
-        assert(mEntityToIndexMap.find(entity) != mEntityToIndexMap.end() && "Trying to retrieve non-existent component.");
+    T &GetData(Entity entity) {
+        assert(
+            mEntityToIndexMap.find(entity) != mEntityToIndexMap.end() && "Trying to retrieve non-existent component.");
 
         // Look into the entity map --> retrieve index value --> query the component array at that index --> return
-        // a reference to that component
         return mComponentArray[mEntityToIndexMap[entity]];
     }
 
+
+    /*
+     * Let's each component array check if they have a record of the supplied entity, and if one (or more) has a valid
+     * entity stored corresponding to the supplied entity ID, the component array(s) remove the related components
+     * and updates the entity <--> index maps. If no valid entity is found for a comp array, the call to RemoveData(..)
+     * is discarded.
+     */
     void EntityDestroyed(Entity entity) override {
         if (mEntityToIndexMap.find(entity) != mEntityToIndexMap.end()) {
             RemoveData(entity);
@@ -103,7 +123,6 @@ public:
     }
 
 private:
-
     // A type-agnostic array initialized to contain MAX_ENTITIES elements. Each element gets initialized to a
     // bitset with all bits set to 0.
     // Each component within the array is "linked" via the mComponentArray's indices to an entity ID.
