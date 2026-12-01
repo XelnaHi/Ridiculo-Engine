@@ -8,6 +8,7 @@ set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 
 add_subdirectory(external/glfw)
+find_package(OpenGL REQUIRED)
 
 # --- Assimp ---
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
@@ -24,7 +25,24 @@ set(ASSIMP_BUILD_GLTF_IMPORTER ON CACHE BOOL "" FORCE)
 add_subdirectory(external/assimp)
 # --------------
 
-add_executable(RidiculoEngine main.cpp external/glad/src/glad.c
+# --- ImGui ---
+set(IMGUI_DIR ${CMAKE_SOURCE_DIR}/external/imgui)
+
+add_library(imgui STATIC
+        ${IMGUI_DIR}/imgui.cpp
+        ${IMGUI_DIR}/imgui_draw.cpp
+        ${IMGUI_DIR}/imgui_tables.cpp
+        ${IMGUI_DIR}/imgui_widgets.cpp
+        ${IMGUI_DIR}/imgui_demo.cpp
+        ${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
+        ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp)
+
+target_include_directories(imgui PUBLIC ${IMGUI_DIR} ${IMGUI_DIR}/backends)
+target_link_libraries(imgui PUBLIC glfw)
+
+
+
+add_executable(RidiculoEngine src/main.cpp external/glad/src/glad.c
         Shader.cpp
         Shader.h
         stb/stb_image.h
@@ -81,6 +99,15 @@ add_executable(RidiculoEngine main.cpp external/glad/src/glad.c
         ECS/Components/RotationComponent.h
         ECS/Systems/RotationSystem.h)
 
+target_link_libraries(RidiculoEngine PRIVATE imgui)
+
+
+# ---- ImGui Examples Executable ----
+add_executable(imgui_examples
+        ${IMGUI_DIR}/examples/example_glfw_opengl3/main.cpp)
+target_link_libraries(imgui_examples PRIVATE imgui OpenGL::GL)
+
+# ---- Ridiculo Engine Executable ----
 target_include_directories(RidiculoEngine PRIVATE external/glad/include external)
 target_link_libraries(RidiculoEngine PRIVATE glfw assimp::assimp)
 
