@@ -13,7 +13,7 @@
 #include "../Player/Player.h"
 #include "../Levels/LevelManager.h"
 #include "../ECS/Components/PlayerComponent.h"
-#include "../ECS/Components/Transform.h"
+#include "../ECS/Components/TransformComponent.h"
 
 extern Coordinator gCoordinator;
 
@@ -25,7 +25,7 @@ void GameState::PlacePlayersAtStart(const Level &level) {
 
         unsigned int slot = gCoordinator.GetComponent<PlayerComponent>(e).slot;
         if (slot < players.size()) {
-            players[slot].player->TeleportTo(gCoordinator.GetComponent<Transform>(e).Position);
+            players[slot].player->TeleportTo(gCoordinator.GetComponent<TransformComponent>(e).Position);
         }
     }
 }

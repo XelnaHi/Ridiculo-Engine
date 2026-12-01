@@ -7,7 +7,7 @@
 #include "System.h"
 #include "../../Shader.h"
 #include "../Components/ModelComponent.h"
-#include "../Components/Transform.h"
+#include "../Components/TransformComponent.h"
 #include "../Coordinator/Coordinator.h"
 #include "../../model_loader/Model.h"
 #include "../Components/TextureComponent.h"
@@ -31,7 +31,7 @@ public:
             }
 
             auto &modelComp = gCoordinator.GetComponent<ModelComponent>(entity);
-            auto &transform = gCoordinator.GetComponent<Transform>(entity);
+            auto &transform = gCoordinator.GetComponent<TransformComponent>(entity);
 
             unsigned int overrideDiffuseID = 0;
             if (gCoordinator.HasComponent<TextureComponent>(entity)) {

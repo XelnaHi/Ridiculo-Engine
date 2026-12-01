@@ -7,7 +7,6 @@
 #include <map>
 #include <string>
 #include <vector>
-#include <glm/glm.hpp>
 #include "../ECS/Entity/Entity.h"
 
 class RenderSystem;

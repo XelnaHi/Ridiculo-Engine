@@ -5,7 +5,7 @@
 #ifndef RIDICULOENGINE_ROTATIONSYSTEM_H
 #define RIDICULOENGINE_ROTATIONSYSTEM_H
 #include "System.h"
-#include "../Components/Transform.h"
+#include "../Components/TransformComponent.h"
 #include "../ECS/Coordinator/Coordinator.h"
 
 
@@ -15,7 +15,7 @@ public:
     void RotateHorizontally(float deltaTime) {
         for (auto const& entity : mEntities) {
 
-            auto& transformComp = gCoordinator.GetComponent<Transform>(entity);
+            auto& transformComp = gCoordinator.GetComponent<TransformComponent>(entity);
             transformComp.yaw += deltaTime * turnSpeed;
         }
     }

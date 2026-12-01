@@ -16,7 +16,7 @@
 #include "../ECS/Coordinator/Coordinator.h"
 #include "../ECS/Components/Tag.h"
 #include "../ECS/Components/TextureComponent.h"
-#include "../ECS/Components/Transform.h"
+#include "../ECS/Components/TransformComponent.h"
 #include "../model_loader/TextureLoader.h"
 
 extern Coordinator gCoordinator;
@@ -72,7 +72,7 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
         }
 
         if (prefix == "#M") {
-            Transform transform;
+            TransformComponent transform;
             ModelComponent model;
             std::string texturePath;
 
@@ -80,7 +80,10 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
                     Scale.x >> transform.Scale.y >> transform.Scale.z >> texturePath;
 
 
-            Tag tag(model.modelName.substr(0, model.modelName.find_last_of('/')) + std::to_string(tagId));
+            size_t lastSlash = model.modelName.find_last_of('/');
+            size_t lastPunctuation = model.modelName.find_last_of('.');
+
+            Tag tag(model.modelName.substr(lastSlash + 1, lastPunctuation - (lastSlash + 1)) + std::to_string(tagId));
 
             Entity entity = gCoordinator.CreateEntity();
 
@@ -101,11 +104,14 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
 
 
             level.entities.push_back(entity);
+
+            // TODO: Implement ComponentType-specific tag field.
+            // WHY: The point of the TagID++ is to differentiate between multiple entities of the same type. Currently the incremented tagID gets applied incrementally to all entities.
             tagId++;
         }
 
         if (prefix == "#PlayerInfo") {
-            Transform transform;
+            TransformComponent transform;
             ModelComponent model;
 
             ss >> model.modelName >> transform.Position.x >> transform.Position.y >>
@@ -115,7 +121,7 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             Entity player = gCoordinator.CreateEntity();
             level.entities.push_back(player);
             gCoordinator.AddComponent(player, Tag("Player" + std::to_string(playerId)));
-            gCoordinator.AddComponent(player, Transform(transform));
+            gCoordinator.AddComponent(player, TransformComponent(transform));
             gCoordinator.AddComponent(player, PlayerComponent(playerId));
             gCoordinator.AddComponent(player, ModelComponent(model));
 

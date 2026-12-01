@@ -35,7 +35,8 @@ add_library(imgui STATIC
         ${IMGUI_DIR}/imgui_widgets.cpp
         ${IMGUI_DIR}/imgui_demo.cpp
         ${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
-        ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp)
+        ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
+        )
 
 target_include_directories(imgui PUBLIC ${IMGUI_DIR} ${IMGUI_DIR}/backends)
 target_link_libraries(imgui PUBLIC glfw)
@@ -80,7 +81,7 @@ add_executable(RidiculoEngine src/main.cpp external/glad/src/glad.c
         GameRules/GameRules.h
         Config/Config.h
         ECS/Entity/Entity.h
-        ECS/Components/Transform.h
+        ECS/Components/TransformComponent.h
         ECS/Entity/EntityManager.cpp
         ECS/Entity/EntityManager.h
         ECS/Components/ComponentArray.h
@@ -97,7 +98,10 @@ add_executable(RidiculoEngine src/main.cpp external/glad/src/glad.c
         ECS/Components/PlayerComponent.h
         ECS/Systems/PositionSyncSystem.h
         ECS/Components/RotationComponent.h
-        ECS/Systems/RotationSystem.h)
+        ECS/Systems/RotationSystem.h
+        Editor/World/WorldEditor.h
+        Editor/World/WorldEditor.CPP
+        )
 
 target_link_libraries(RidiculoEngine PRIVATE imgui)
 

@@ -8,7 +8,7 @@
 #include <ostream>
 
 #include "System.h"
-#include "../Components/Transform.h"
+#include "../Components/TransformComponent.h"
 #include "../ECS/Coordinator/Coordinator.h"
 #include "../Components/Tag.h"
 
@@ -18,7 +18,7 @@ class PositionSystem : public System {
 public:
     void PrintPositionSystem() {
         for (auto const &entity: mEntities) {
-            auto &transform = gCoordinator.GetComponent<Transform>(entity);
+            auto &transform = gCoordinator.GetComponent<TransformComponent>(entity);
             auto &tag = gCoordinator.GetComponent<Tag>(entity);
 
             std::cout << "Entity with Tag: " << tag.tagName << " placed at (" << transform.Position.x << ", " <<

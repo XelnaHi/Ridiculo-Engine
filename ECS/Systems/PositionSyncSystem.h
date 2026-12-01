@@ -19,7 +19,7 @@ public:
             const glm::vec3 cameraPos = cam.Position;
             const glm::vec3 cameraRot = cam.Front;
 
-            auto& transform = gCoordinator.GetComponent<Transform>(entity);
+            auto& transform = gCoordinator.GetComponent<TransformComponent>(entity);
             transform.Position = cameraPos;
             transform.yaw = glm::degrees(atan2(cameraRot.x, cameraRot.z));
 

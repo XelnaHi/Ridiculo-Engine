@@ -6,7 +6,7 @@
 #define RIDICULOENGINE_TRANSFORM_H
 #include "glm/glm.hpp"
 
-struct Transform {
+struct TransformComponent {
     glm::vec3 Position;
     glm::vec3 Scale;
     float yaw{};

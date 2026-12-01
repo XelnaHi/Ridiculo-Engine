@@ -9,6 +9,9 @@
 
 #include <assimp/Importer.hpp>
 
+#include "imgui.h"
+#include "imgui_impl_glfw.h"
+#include "imgui_impl_opengl3.h"
 #include "../Shader.h"
 #include "assimp/version.h"
 #include "../Camera/Camera.h"
@@ -31,6 +34,7 @@
 #include "../ECS/Systems/PositionSyncSystem.h"
 #include "../ECS/Systems/RenderSystem.h"
 #include "../ECS/Systems/RotationSystem.h"
+#include "../Editor/World/WorldEditor.h"
 
 
 void error_callback(int error, const char *description);
@@ -129,7 +133,7 @@ int main() {
     gCoordinator.Init();
 
     gCoordinator.RegisterComponent<Tag>();
-    gCoordinator.RegisterComponent<Transform>();
+    gCoordinator.RegisterComponent<TransformComponent>();
     gCoordinator.RegisterComponent<ModelComponent>();
     gCoordinator.RegisterComponent<TextureComponent>();
     gCoordinator.RegisterComponent<PlayerComponent>();
@@ -143,10 +147,9 @@ int main() {
     gCoordinator.SetSystemSignature<PrintEntitySystem>(signature);
 
 
-
     auto renderSystem = gCoordinator.RegisterSystem<RenderSystem>();
     Signature renderSig;
-    renderSig.set(gCoordinator.GetComponentType<Transform>());
+    renderSig.set(gCoordinator.GetComponentType<TransformComponent>());
     renderSig.set(gCoordinator.GetComponentType<ModelComponent>());
     renderSig.set(gCoordinator.GetComponentType<Tag>());
     gCoordinator.SetSystemSignature<RenderSystem>(renderSig);
@@ -154,13 +157,13 @@ int main() {
 
     auto positionSyncSystem = gCoordinator.RegisterSystem<PositionSyncSystem>();
     Signature posSyncSig;
-    posSyncSig.set(gCoordinator.GetComponentType<Transform>());
+    posSyncSig.set(gCoordinator.GetComponentType<TransformComponent>());
     posSyncSig.set(gCoordinator.GetComponentType<PlayerComponent>());
     gCoordinator.SetSystemSignature<PositionSyncSystem>(posSyncSig);
 
     auto rotationSystem = gCoordinator.RegisterSystem<RotationSystem>();
     Signature rotSysSig;
-    rotSysSig.set(gCoordinator.GetComponentType<Transform>());
+    rotSysSig.set(gCoordinator.GetComponentType<TransformComponent>());
     rotSysSig.set(gCoordinator.GetComponentType<RotationComponent>());
     gCoordinator.SetSystemSignature<RotationSystem>(rotSysSig);
 
@@ -180,15 +183,39 @@ int main() {
     SceneParser::ParseSceneFile("Levels/sceneFormat");
     LevelManager::SwitchLevel(0, *renderSystem);
 
+
+    // Setup Dear ImGui context
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+    ImGuiIO &io = ImGui::GetIO();
+    (void) io;
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+
+    // Setup Platform/Renderer backends
+    // Second param install_callback = true will install GLFW callbacks and chain to existing ones.
+    ImGui_ImplGlfw_InitForOpenGL(window, true);
+    ImGui_ImplOpenGL3_Init();
+
     const InputSystem inputSystem(window, *renderSystem);
 
     printTagSystem->PrintUpdate();
 
 
     while (!glfwWindowShouldClose(window)) {
+        glfwPollEvents();
+
         auto currentFrame = static_cast<float>(glfwGetTime());
         deltaTime = currentFrame - lastFrame;
         lastFrame = currentFrame;
+
+        // Start ImGui frame
+        ImGui_ImplOpenGL3_NewFrame();
+        ImGui_ImplGlfw_NewFrame();
+        ImGui::NewFrame();
+        ImGui::ShowDemoWindow();
+
+        // WorldEditor::ShowWorldWindow();
 
 
         GLint viewportWidth = Config::SCR_WIDTH / GameState::players.size();
@@ -198,9 +225,13 @@ int main() {
             GameState::players[i].player->update(input, deltaTime);
         }
 
+
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+        // Rendering
+        ImGui::Render();
 
         rotationSystem->RotateHorizontally(deltaTime);
 
@@ -210,9 +241,15 @@ int main() {
         }
 
 
+        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+
         glfwSwapBuffers(window);
-        glfwPollEvents();
     }
+
+    ImGui_ImplOpenGL3_Shutdown();
+    ImGui_ImplGlfw_Shutdown();
+    ImGui::DestroyContext();
 
     glfwDestroyWindow(window);
     glfwTerminate();
