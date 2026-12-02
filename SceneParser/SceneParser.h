@@ -8,9 +8,10 @@
 #include <string>
 #include <vector>
 
+#include "../ECS/Components/TransformComponent.h"
+
 struct Level;
 
-// Model Path                                  Position        Scale           Texture
 
 struct DefaultLevelMetaAttributes {
     const std::array<std::string, 5> attributes{
@@ -22,12 +23,18 @@ struct DefaultLevelMetaAttributes {
 
 };
 
+struct LevelFileData {
+    TransformComponent transform;
+    std::string texturePath;
+    std::string modelPath;
+};
+
 class SceneParser {
 public:
     static void ParseSceneFile(const std::string& filePath);
     static Level* ParseLevel(unsigned int id, const std::string& levelFilepath);
-    static void UpdateLevel(const std::string& levelFilepath);
-    static void WriteMetaAttributes(const std::string &filePath);
+    static void UpdateLevel(const std::string &levelFilepath);
+    static void WriteMetaAttributes(const std::string &filePath, LevelFileData &fileData);
 
 private:
     static DefaultLevelMetaAttributes defaultMetaAttributes;

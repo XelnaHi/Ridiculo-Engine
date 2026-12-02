@@ -140,7 +140,7 @@ void SceneParser::UpdateLevel(const std::string &levelFilepath) {
     std::cout << "Current level is: " << LevelManager::activeLevel->ID << std::endl;
 }
 
-void SceneParser::WriteMetaAttributes(const std::string &filePath) {
+void SceneParser::WriteMetaAttributes(const std::string &filePath, LevelFileData &fileData) {
     std::cout << "Writing to level: " << LevelManager::activeLevel->ID << " at filepath: " << LevelManager::scenes[
         LevelManager::activeLevel->ID].levelFilepath << std::endl;
 
@@ -150,6 +150,7 @@ void SceneParser::WriteMetaAttributes(const std::string &filePath) {
     std::ofstream newLevelFile("Levels/testLevel.txt");
 
     newLevelFile << defaultMetaAttributes.prefix << defaultMetaAttributes.attributes[0] << "\n";
+    newLevelFile << "#ID" << std::setw(2) << LevelManager::activeLevel->ID << "\n";
 
     newLevelFile << defaultMetaAttributes.prefix;
 
@@ -161,5 +162,11 @@ void SceneParser::WriteMetaAttributes(const std::string &filePath) {
         } else {
             newLevelFile << std::setw(defaultMetaAttributes.indentation) << defaultMetaAttributes.attributes[i];
         }
+
+        newLevelFile << "#M" << std::setw(2) << fileData.modelPath << std::setw(defaultMetaAttributes.indentation) <<
+                fileData.transform.Position.x << std::setw(2) << fileData.transform.Position.y << std::setw(2) <<
+                fileData.transform.Position.z << std::setw(defaultMetaAttributes.indentation) << fileData.transform.
+                Scale.x << std::setw(2) << fileData.transform.Scale.y << std::setw(2) <<
+                fileData.transform.Scale.z << std::setw(defaultMetaAttributes.indentation) << fileData.texturePath << "\n";
     }
 }
