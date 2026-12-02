@@ -4,14 +4,33 @@
 
 #ifndef RIDICULOENGINE_SCENEPARSER_H
 #define RIDICULOENGINE_SCENEPARSER_H
+#include <array>
 #include <string>
+#include <vector>
 
 struct Level;
+
+// Model Path                                  Position        Scale           Texture
+
+struct DefaultLevelMetaAttributes {
+    const std::array<std::string, 5> attributes{
+        "Level ID","Model Path", "Position", "Scale", "Texture"
+    };
+
+    const std::string prefix{"//"};
+    long long indentation{35};
+
+};
 
 class SceneParser {
 public:
     static void ParseSceneFile(const std::string& filePath);
     static Level* ParseLevel(unsigned int id, const std::string& levelFilepath);
+    static void UpdateLevel(const std::string& levelFilepath);
+    static void WriteMetaAttributes(const std::string &filePath);
+
+private:
+    static DefaultLevelMetaAttributes defaultMetaAttributes;
 };
 
 

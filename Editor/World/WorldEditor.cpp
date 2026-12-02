@@ -10,6 +10,7 @@
 #include "../../ECS/Components/TransformComponent.h"
 #include "../../ECS/Components/TextureComponent.h"
 #include "../../ECS/Coordinator/Coordinator.h"
+#include "../../SceneParser/SceneParser.h"
 
 extern Coordinator gCoordinator;
 
@@ -38,8 +39,11 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             transform.Position.z = vec3[2];
 
         }
+    }
 
-
+    if (ImGui::Button("Save Level")) {
+        // SceneParser::UpdateLevel("uwu");
+        SceneParser::WriteMetaAttributes("");
     }
 
 

@@ -213,9 +213,9 @@ int main() {
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
-        ImGui::ShowDemoWindow();
+        // ImGui::ShowDemoWindow();
 
-        // WorldEditor::ShowWorldWindow();
+        WorldEditor::ShowWorldWindow();
 
 
         GLint viewportWidth = Config::SCR_WIDTH / GameState::players.size();

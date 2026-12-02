@@ -22,14 +22,6 @@ public:
             auto& transform = gCoordinator.GetComponent<TransformComponent>(entity);
             transform.Position = cameraPos;
             transform.yaw = glm::degrees(atan2(cameraRot.x, cameraRot.z));
-
-            timePassed += deltaTime;
-            if (timePassed >= printThreshold)
-            {
-                std::cout << "Player " << playerID << " is at position: (" << cameraPos.x << ", " << cameraPos.y << ", " << cameraPos.z <<
-                        ") and is looking at (" << cameraRot.x << ", " << cameraRot.y << ", " << cameraRot.z << ")" << std::endl;
-                timePassed = 0.0f;
-            }
         }
     }
 };

@@ -5,6 +5,7 @@
 #include "SceneParser.h"
 
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <sstream>
 #include <vector>
@@ -20,6 +21,8 @@
 #include "../model_loader/TextureLoader.h"
 
 extern Coordinator gCoordinator;
+
+DefaultLevelMetaAttributes SceneParser::defaultMetaAttributes;
 
 void SceneParser::ParseSceneFile(const std::string &filePath) {
     std::ifstream file(filePath);
@@ -102,7 +105,6 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             }
 
 
-
             level.entities.push_back(entity);
 
             // TODO: Implement ComponentType-specific tag field.
@@ -132,4 +134,32 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
     LevelManager::levels[level.ID] = level;
 
     return &LevelManager::levels[level.ID];
+}
+
+void SceneParser::UpdateLevel(const std::string &levelFilepath) {
+    std::cout << "Current level is: " << LevelManager::activeLevel->ID << std::endl;
+}
+
+void SceneParser::WriteMetaAttributes(const std::string &filePath) {
+    std::cout << "Writing to level: " << LevelManager::activeLevel->ID << " at filepath: " << LevelManager::scenes[
+        LevelManager::activeLevel->ID].levelFilepath << std::endl;
+
+    // TODO: switch out the hardcoded level path with
+    // Using this level file path as a placeholder while testing so i dont accidentally overwrite scene data
+    // that i am actively using.
+    std::ofstream newLevelFile("Levels/testLevel.txt");
+
+    newLevelFile << defaultMetaAttributes.prefix << defaultMetaAttributes.attributes[0] << "\n";
+
+    newLevelFile << defaultMetaAttributes.prefix;
+
+    for (int i = 1; i < defaultMetaAttributes.attributes.size(); ++i) {
+        // If we are parsing the first token, we dont really wanna create a lot of indentation set from the first
+        // prefix.
+        if (i == 1) {
+            newLevelFile << defaultMetaAttributes.attributes[i];
+        } else {
+            newLevelFile << std::setw(defaultMetaAttributes.indentation) << defaultMetaAttributes.attributes[i];
+        }
+    }
 }
