@@ -6,7 +6,10 @@
 #define RIDICULOENGINE_TAG_H
 #include <string>
 
+#include "../Entity/ObjectType.h"
+
 struct Tag {
     std::string tagName;
+    ObjectType objectType{};
 };
 #endif //RIDICULOENGINE_TAG_H

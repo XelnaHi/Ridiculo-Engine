@@ -101,7 +101,8 @@ add_executable(RidiculoEngine src/main.cpp external/glad/src/glad.c
         ECS/Systems/RotationSystem.h
         Editor/World/WorldEditor.h
         Editor/World/WorldEditor.CPP
-        )
+        ECS/Entity/ObjectType.h
+)
 
 target_link_libraries(RidiculoEngine PRIVATE imgui)
 

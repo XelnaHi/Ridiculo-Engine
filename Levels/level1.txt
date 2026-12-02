@@ -1,16 +1,12 @@
+//Level ID
+#ID 0 
 
-    // Level ID
-    #ID     0
+//Model Path                         Position                           Scale                              Texture                            
 
-    // Model Path                                  Position        Scale           Texture
-    #M models/backpack/backpack.obj                -2 3 -2         1.0 1.0 1.0     models/phoenix_bird/MatI_Ride_FengHuang_01a_baseColor.png
-    #M models/backpack/backpack.obj                 2 3 -2         1.0 1.0 1.0
-    #M models/backpack/backpack.obj                -4 0 -2         1.0 1.0 1.0
-    #M models/backpack/backpack.obj                 2 0 -2         1.0 1.0 1.0     models/backpack/diffuse.jpg
-    #M models/backpack/backpack.obj                -2 -1 -2        1.0 1.0 1.0     models/backpack/diffuse.jpg
-
-    // Identifier     Model                                  Position               Scale           Texture
-    #PlayerInfo       models/suzanne/Suzanne.obj            -3 0 10                 0.5 0.5 0.5
-    #PlayerInfo       models/mcCree/mccreescetchfab.obj      3 0 10                 0.5 0.5 0.5
-
-    #Goal -100 5 -100
+#M models/backpack/backpack.obj       -5.43 3 -2                         1 1 1                              models/phoenix_bird/MatI_Ride_FengHuang_01a_baseColor.png
+#M models/backpack/backpack.obj       2 3 -2                             1 1 1                              
+#M models/backpack/backpack.obj       -4 0 -2                            1 1 1                              
+#M models/backpack/backpack.obj       2 0 -2                             1 1 1                              models/backpack/diffuse.jpg
+#M models/backpack/backpack.obj       -2 -1 -2                           1 1 1                              models/backpack/diffuse.jpg
+#PlayerInfo models/suzanne/Suzanne.obj         -3 0 10                            0.5 0.5 0.5                        
+#PlayerInfo models/mcCree/mccreescetchfab.obj  3 0 10                             0.5 0.5 0.5                        

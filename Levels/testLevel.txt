@@ -8,5 +8,5 @@
 #M models/backpack/backpack.obj       -4 0 -2                            1 1 1                              models/phoenix_bird/MatI_Ride_FengHuang_01a_baseColor.png
 #M models/backpack/backpack.obj       2 0 -2                             1 1 1                              models/backpack/diffuse.jpg
 #M models/backpack/backpack.obj       -2 -1 -2                           1 1 1                              models/backpack/diffuse.jpg
-#M models/suzanne/Suzanne.obj         -3 0 10                            0.5 0.5 0.5                        models/backpack/diffuse.jpg
-#M models/mcCree/mccreescetchfab.obj  3 0 10                             0.5 0.5 0.5                        models/backpack/diffuse.jpg
+#PlayerInfo models/suzanne/Suzanne.obj         -3 0 10                            0.5 0.5 0.5                        models/backpack/diffuse.jpg
+#PlayerInfo models/mcCree/mccreescetchfab.obj  3 0 10                             0.5 0.5 0.5                        models/backpack/diffuse.jpg

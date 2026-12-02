@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "../ECS/Components/TransformComponent.h"
+#include "../ECS/Entity/ObjectType.h"
 
 struct Level;
 
@@ -27,6 +28,15 @@ struct LevelFileData {
     TransformComponent transform;
     std::string texturePath;
     std::string modelPath;
+    ObjectType objectType;
+
+    inline void ClearFileData() {
+        transform.Position = glm::vec3(0.0f, 0.0f, 0.0f);
+        transform.Scale = glm::vec3(1.0f, 1.0f, 1.0f);
+        texturePath = "";
+        modelPath = "";
+        objectType = ObjectType::STATIC;
+    }
 };
 
 class SceneParser {

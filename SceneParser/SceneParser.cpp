@@ -79,6 +79,7 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             TransformComponent transform;
             ModelComponent model;
             std::string texturePath;
+            Tag tag;
 
             ss >> model.modelName >> transform.Position.x >> transform.Position.y >> transform.Position.z >> transform.
                     Scale.x >> transform.Scale.y >> transform.Scale.z >> texturePath;
@@ -87,7 +88,9 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             size_t lastSlash = model.modelName.find_last_of('/');
             size_t lastPunctuation = model.modelName.find_last_of('.');
 
-            Tag tag(model.modelName.substr(lastSlash + 1, lastPunctuation - (lastSlash + 1)) + std::to_string(tagId));
+            tag.tagName = (model.modelName.substr(lastSlash + 1, lastPunctuation - (lastSlash + 1)) +
+                           std::to_string(tagId));
+            tag.objectType = ObjectType::STATIC;
 
             Entity entity = gCoordinator.CreateEntity();
 
@@ -116,14 +119,17 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
         if (prefix == "#PlayerInfo") {
             TransformComponent transform;
             ModelComponent model;
+            Tag tag;
 
             ss >> model.modelName >> transform.Position.x >> transform.Position.y >>
                     transform.Position.z >> transform.Scale.x >> transform.Scale.y >> transform.Scale.z;
 
+            tag.tagName = "Player" + std::to_string(playerId);
+            tag.objectType = ObjectType::PLAYER;
 
             Entity player = gCoordinator.CreateEntity();
             level.entities.push_back(player);
-            gCoordinator.AddComponent(player, Tag("Player" + std::to_string(playerId)));
+            gCoordinator.AddComponent(player, tag);
             gCoordinator.AddComponent(player, TransformComponent(transform));
             gCoordinator.AddComponent(player, PlayerComponent(playerId));
             gCoordinator.AddComponent(player, ModelComponent(model));
@@ -148,7 +154,7 @@ void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<Lev
     // TODO: switch out the hardcoded level path with
     // Using this level file path as a placeholder while testing so i dont accidentally overwrite scene data
     // that i am actively using.
-    std::ofstream newLevelFile("Levels/testLevel.txt");
+    std::ofstream newLevelFile(LevelManager::scenes[LevelManager::activeLevel->ID].levelFilepath);
 
 
     const int width = 35;
@@ -177,10 +183,21 @@ void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<Lev
     newLevelFile << "\n";
 
     for (int i = 0; i < WorldEditor::worldEntities.size(); ++i) {
-        newLevelFile << "#M ";
-        newLevelFile << std::setw(width) << fileData[i].modelPath
-                << std::setw(width) << vec3(fileData[i].transform.Position)
-                << std::setw(width) << vec3(fileData[i].transform.Scale)
-                << fileData[i].texturePath << "\n";
+        // This is a *really* inefficient way to do it, but, hey: 'Make it work --> Make it right --> Make it fast'
+        if (fileData[i].objectType == ObjectType::STATIC) {
+            newLevelFile << "#M ";
+            newLevelFile << std::setw(width) << fileData[i].modelPath
+                    << std::setw(width) << vec3(fileData[i].transform.Position)
+                    << std::setw(width) << vec3(fileData[i].transform.Scale)
+                    << fileData[i].texturePath << "\n";
+        }
+
+        if (fileData[i].objectType == ObjectType::PLAYER) {
+            newLevelFile << "#PlayerInfo ";
+            newLevelFile << std::setw(width) << fileData[i].modelPath
+                    << std::setw(width) << vec3(fileData[i].transform.Position)
+                    << std::setw(width) << vec3(fileData[i].transform.Scale)
+                    << fileData[i].texturePath << "\n";
+        }
     }
 }

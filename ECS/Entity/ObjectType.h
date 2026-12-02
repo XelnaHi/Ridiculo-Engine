@@ -1,0 +1,13 @@
+//
+// Created by Teo on 2026-12-02.
+//
+
+#ifndef RIDICULOENGINE_OBJECTTYPE_H
+#define RIDICULOENGINE_OBJECTTYPE_H
+
+enum ObjectType {
+    STATIC,
+    PLAYER
+};
+
+#endif //RIDICULOENGINE_OBJECTTYPE_H

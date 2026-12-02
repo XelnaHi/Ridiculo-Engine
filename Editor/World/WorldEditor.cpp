@@ -25,17 +25,21 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
 
     LevelFileData fileData;
     for (auto const &entity: LevelManager::activeLevel->entities) {
-        auto tag = gCoordinator.GetComponent<Tag>(entity);
+        fileData.ClearFileData();
+
+        auto &tag = gCoordinator.GetComponent<Tag>(entity);
         auto &transform = gCoordinator.GetComponent<TransformComponent>(entity);
         auto &modelComp = gCoordinator.GetComponent<ModelComponent>(entity);
 
-        fileData.transform = transform;
-        fileData.modelPath = modelComp.modelName;
+
 
         if (gCoordinator.HasComponent<TextureComponent>(entity)) {
             auto &textureComp = gCoordinator.GetComponent<TextureComponent>(entity);
             fileData.texturePath = textureComp.path;
         }
+        fileData.objectType = tag.objectType;
+        fileData.transform = transform;
+        fileData.modelPath = modelComp.modelName;
 
         worldEntities.push_back(fileData);
 
@@ -55,6 +59,7 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             transform.Position.x = vec3[0];
             transform.Position.y = vec3[1];
             transform.Position.z = vec3[2];
+
 
             worldEntities[entity].transform = transform;
         }
