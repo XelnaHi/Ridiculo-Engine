@@ -18,6 +18,7 @@
 #include "../ECS/Components/Tag.h"
 #include "../ECS/Components/TextureComponent.h"
 #include "../ECS/Components/TransformComponent.h"
+#include "../Editor/World/WorldEditor.h"
 #include "../model_loader/TextureLoader.h"
 
 extern Coordinator gCoordinator;
@@ -140,7 +141,7 @@ void SceneParser::UpdateLevel(const std::string &levelFilepath) {
     std::cout << "Current level is: " << LevelManager::activeLevel->ID << std::endl;
 }
 
-void SceneParser::WriteMetaAttributes(const std::string &filePath, LevelFileData &fileData) {
+void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<LevelFileData> &fileData) {
     std::cout << "Writing to level: " << LevelManager::activeLevel->ID << " at filepath: " << LevelManager::scenes[
         LevelManager::activeLevel->ID].levelFilepath << std::endl;
 
@@ -149,24 +150,37 @@ void SceneParser::WriteMetaAttributes(const std::string &filePath, LevelFileData
     // that i am actively using.
     std::ofstream newLevelFile("Levels/testLevel.txt");
 
+
+    const int width = 35;
+
+    // Define callback for parsing vec3's such as position and scale.
+    auto vec3 = [](const glm::vec3 &v) {
+        std::ostringstream s;
+        s << v.x << " " << v.y << " " << v.z;
+        return s.str();
+    };
+
+    // Make text start at the column edge instead of ending there
+    newLevelFile << std::left;
+
     newLevelFile << defaultMetaAttributes.prefix << defaultMetaAttributes.attributes[0] << "\n";
-    newLevelFile << "#ID" << std::setw(2) << LevelManager::activeLevel->ID << "\n";
+
+    // The 'trailing' blank space in "#ID " is important when extracting tokens and using blank space as a delimiter
+    newLevelFile << "#ID " << std::setw(2) << LevelManager::activeLevel->ID << "\n\n";
 
     newLevelFile << defaultMetaAttributes.prefix;
 
     for (int i = 1; i < defaultMetaAttributes.attributes.size(); ++i) {
-        // If we are parsing the first token, we dont really wanna create a lot of indentation set from the first
-        // prefix.
-        if (i == 1) {
-            newLevelFile << defaultMetaAttributes.attributes[i];
-        } else {
-            newLevelFile << std::setw(defaultMetaAttributes.indentation) << defaultMetaAttributes.attributes[i];
-        }
+        newLevelFile << std::setw(defaultMetaAttributes.indentation) << defaultMetaAttributes.attributes[i];
+    }
+    newLevelFile << "\n";
+    newLevelFile << "\n";
 
-        newLevelFile << "#M" << std::setw(2) << fileData.modelPath << std::setw(defaultMetaAttributes.indentation) <<
-                fileData.transform.Position.x << std::setw(2) << fileData.transform.Position.y << std::setw(2) <<
-                fileData.transform.Position.z << std::setw(defaultMetaAttributes.indentation) << fileData.transform.
-                Scale.x << std::setw(2) << fileData.transform.Scale.y << std::setw(2) <<
-                fileData.transform.Scale.z << std::setw(defaultMetaAttributes.indentation) << fileData.texturePath << "\n";
+    for (int i = 0; i < WorldEditor::worldEntities.size(); ++i) {
+        newLevelFile << "#M ";
+        newLevelFile << std::setw(width) << fileData[i].modelPath
+                << std::setw(width) << vec3(fileData[i].transform.Position)
+                << std::setw(width) << vec3(fileData[i].transform.Scale)
+                << fileData[i].texturePath << "\n";
     }
 }

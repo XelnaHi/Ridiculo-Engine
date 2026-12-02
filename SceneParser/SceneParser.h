@@ -34,7 +34,7 @@ public:
     static void ParseSceneFile(const std::string& filePath);
     static Level* ParseLevel(unsigned int id, const std::string& levelFilepath);
     static void UpdateLevel(const std::string &levelFilepath);
-    static void WriteMetaAttributes(const std::string &filePath, LevelFileData &fileData);
+    static void WriteEntityToFile(const std::string &filePath, std::vector<LevelFileData> &fileData);
 
 private:
     static DefaultLevelMetaAttributes defaultMetaAttributes;

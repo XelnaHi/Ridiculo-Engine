@@ -7,6 +7,7 @@
 #include <iostream>
 
 #include "imgui.h"
+#include "../../ECS/Components/ModelComponent.h"
 #include "../../Levels/LevelManager.h"
 #include "../../ECS/Components/Tag.h"
 #include "../../ECS/Components/TransformComponent.h"
@@ -17,12 +18,26 @@
 extern Coordinator gCoordinator;
 
 void WorldEditor::ShowWorldWindow(bool *p_open) {
+    worldEntities.clear();
+
     ImGui::Begin("Awesome Editor Window");
 
 
+    LevelFileData fileData;
     for (auto const &entity: LevelManager::activeLevel->entities) {
         auto tag = gCoordinator.GetComponent<Tag>(entity);
         auto &transform = gCoordinator.GetComponent<TransformComponent>(entity);
+        auto &modelComp = gCoordinator.GetComponent<ModelComponent>(entity);
+
+        fileData.transform = transform;
+        fileData.modelPath = modelComp.modelName;
+
+        if (gCoordinator.HasComponent<TextureComponent>(entity)) {
+            auto &textureComp = gCoordinator.GetComponent<TextureComponent>(entity);
+            fileData.texturePath = textureComp.path;
+        }
+
+        worldEntities.push_back(fileData);
 
         ImGui::PushID(static_cast<int>(entity));
 
@@ -40,14 +55,15 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             transform.Position.x = vec3[0];
             transform.Position.y = vec3[1];
             transform.Position.z = vec3[2];
+
+            worldEntities[entity].transform = transform;
         }
+
 
         ImGui::PopID();
     }
-
     if (ImGui::Button("Save Level")) {
-        // SceneParser::UpdateLevel("uwu");
-        // SceneParser::WriteMetaAttributes("", TODO);
+        SceneParser::WriteEntityToFile("", worldEntities);
     }
 
 
