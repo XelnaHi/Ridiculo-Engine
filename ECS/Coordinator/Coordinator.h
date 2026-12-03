@@ -5,6 +5,7 @@
 #ifndef RIDICULOENGINE_COORDINATOR_H
 #define RIDICULOENGINE_COORDINATOR_H
 #include "../Components/ComponentManager.h"
+#include "../Components/TextureComponent.h"
 #include "../Systems/SystemManager.h"
 #include "../Entity/EntityManager.h"
 

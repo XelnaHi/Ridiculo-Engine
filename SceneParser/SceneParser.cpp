@@ -135,11 +135,11 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             tag.objectType = ObjectType::PLAYER;
 
             Entity player = gCoordinator.CreateEntity();
-            level.entities.push_back(player);
             gCoordinator.AddComponent(player, tag);
             gCoordinator.AddComponent(player, TransformComponent(transform));
             gCoordinator.AddComponent(player, PlayerComponent(playerId));
             gCoordinator.AddComponent(player, ModelComponent(model));
+            level.entities.push_back(player);
 
             playerId++;
         }

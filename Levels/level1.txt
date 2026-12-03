@@ -3,7 +3,7 @@
 
 //Model Path                         Position                           Scale                              Texture                            
 
-#M 0                                  models/backpack/backpack.obj       2 3 -2                             1 1 1                              
+#M 0                                  models/backpack/backpack.obj       2 3 -2                             1 1 1                              models/backpack/specular.jpg
 #M 1                                  models/backpack/backpack.obj       2 0 -2                             1 1 1                              models/backpack/diffuse.jpg
 #M 2                                  models/backpack/backpack.obj       -2 -1 -2                           1 1 1                              models/backpack/diffuse.jpg
 #PlayerInfo 3                                  models/suzanne/Suzanne.obj         -3 0 10                            0.5 0.5 0.5                        

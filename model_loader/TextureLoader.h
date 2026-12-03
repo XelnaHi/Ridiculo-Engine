@@ -18,6 +18,8 @@ public:
 
     static unsigned int TextureFromFile(const char *path, const std::string &directory, bool gamma = false);
 
+    static std::unordered_map<std::string, unsigned int>& GetCachedTextures();
+
 private:
     static std::unordered_map<std::string, unsigned int> cachedTextures;
 };

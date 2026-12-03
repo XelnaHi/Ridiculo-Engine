@@ -13,6 +13,7 @@
 #include "../../ECS/Components/TransformComponent.h"
 #include "../../ECS/Components/TextureComponent.h"
 #include "../../ECS/Coordinator/Coordinator.h"
+#include "../../model_loader/TextureLoader.h"
 #include "../../SceneParser/SceneParser.h"
 
 extern Coordinator gCoordinator;
@@ -61,6 +62,7 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             ImGui::Text("Position");
             ImGui::DragFloat3("Position", vec3, 0.01f, -FLT_MAX, +FLT_MAX, NULL, slider_flags);
 
+
             transform.Position.x = vec3[0];
             transform.Position.y = vec3[1];
             transform.Position.z = vec3[2];
@@ -71,6 +73,33 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             if (ImGui::Button("Delete Entity")) {
                 entityToDelete = entity;
                 shouldDeleteEntity = true;
+            }
+
+
+            auto cachedTextureList = TextureLoader::GetCachedTextures();
+
+            if (gCoordinator.HasComponent<TextureComponent>(entity)) {
+                ImGui::SeparatorText("TEXTURE (DIFFUSE)");
+
+                if (ImGui::BeginListBox("listbox1", ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
+                    for (auto const &[name, texID]: cachedTextureList) {
+                        auto &texComp = gCoordinator.GetComponent<TextureComponent>(entity);
+
+                        const bool isSelected = (texComp.path == name);
+
+                        if (ImGui::Selectable(name.c_str(), isSelected)) {
+                            texComp.path = name;
+                            texComp.textureID = texID;
+                            worldEntities.back().texturePath = name;
+                        }
+
+                        if (isSelected) {
+                            ImGui::SetItemDefaultFocus();
+                        }
+                    }
+
+                    ImGui::EndListBox();
+                }
             }
         }
 

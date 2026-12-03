@@ -112,3 +112,7 @@ unsigned int TextureLoader::TextureFromFile(const char *path, const std::string 
 
     return textureID;
 }
+
+std::unordered_map<std::string, unsigned int>& TextureLoader::GetCachedTextures() {
+    return cachedTextures;
+}
