@@ -67,9 +67,16 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
 
         ImGui::PopID();
     }
+
+    if (ImGui::Button("Create Entity")) {
+        SceneParser::CreateLevelObject();
+    }
+
     if (ImGui::Button("Save Level")) {
         SceneParser::WriteEntityToFile("", worldEntities);
     }
+
+
 
 
     ImGui::End();

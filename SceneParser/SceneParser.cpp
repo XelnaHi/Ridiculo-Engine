@@ -19,11 +19,13 @@
 #include "../ECS/Components/TextureComponent.h"
 #include "../ECS/Components/TransformComponent.h"
 #include "../Editor/World/WorldEditor.h"
+#include "../model_loader/Model.h"
 #include "../model_loader/TextureLoader.h"
 
 extern Coordinator gCoordinator;
 
 DefaultLevelMetaAttributes SceneParser::defaultMetaAttributes;
+int SceneParser::tagID = 0;
 
 void SceneParser::ParseSceneFile(const std::string &filePath) {
     std::ifstream file(filePath);
@@ -52,7 +54,6 @@ void SceneParser::ParseSceneFile(const std::string &filePath) {
 }
 
 Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath) {
-    int tagId = 0;
     int playerId = 0;
 
     std::ifstream file(levelFilepath);
@@ -89,7 +90,7 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             size_t lastPunctuation = model.modelName.find_last_of('.');
 
             tag.tagName = (model.modelName.substr(lastSlash + 1, lastPunctuation - (lastSlash + 1)) +
-                           std::to_string(tagId));
+                           std::to_string(tagID));
             tag.objectType = ObjectType::STATIC;
 
             Entity entity = gCoordinator.CreateEntity();
@@ -113,7 +114,7 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
 
             // TODO: Implement ComponentType-specific tag field.
             // WHY: The point of the TagID++ is to differentiate between multiple entities of the same type. Currently the incremented tagID gets applied incrementally to all entities.
-            tagId++;
+            tagID++;
         }
 
         if (prefix == "#PlayerInfo") {
@@ -200,4 +201,36 @@ void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<Lev
                     << fileData[i].texturePath << "\n";
         }
     }
+}
+
+void SceneParser::CreateLevelObject() {
+    std::ofstream levelFile(LevelManager::scenes[LevelManager::activeLevel->ID].levelFilepath, std::ios::app);
+
+    levelFile << "#M models/backpack/backpack.obj       0 0 0                             1 1 1                              models/backpack/diffuse.jpg\n";
+
+    Model::Load("models/backpack/backpack.obj");
+
+    TransformComponent transform;
+    transform.Position = glm::vec3(0.0f);
+    transform.Scale = glm::vec3(1.0f);
+
+    ModelComponent model{"models/backpack/backpack.obj"};
+    std::string texturePath{"models/backpack/diffuse.jpg"};
+    Tag tag;
+
+    size_t lastSlash = model.modelName.find_last_of('/');
+    size_t lastPunctuation = model.modelName.find_last_of('.');
+
+    tag.tagName = (model.modelName.substr(lastSlash + 1, lastPunctuation - (lastSlash + 1)) +
+                   std::to_string(tagID));
+    tag.objectType = ObjectType::STATIC;
+
+    Entity entity = gCoordinator.CreateEntity();
+    gCoordinator.AddComponent(entity, tag);
+    gCoordinator.AddComponent(entity, transform);
+    gCoordinator.AddComponent(entity, model);
+
+    LevelManager::activeLevel->entities.push_back(entity);
+
+    tagID++;
 }

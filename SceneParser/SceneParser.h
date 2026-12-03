@@ -45,8 +45,10 @@ public:
     static Level* ParseLevel(unsigned int id, const std::string& levelFilepath);
     static void UpdateLevel(const std::string &levelFilepath);
     static void WriteEntityToFile(const std::string &filePath, std::vector<LevelFileData> &fileData);
+    static void CreateLevelObject();
 
 private:
+    static int tagID;
     static DefaultLevelMetaAttributes defaultMetaAttributes;
 };
 
