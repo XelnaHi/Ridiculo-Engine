@@ -26,6 +26,7 @@ extern Coordinator gCoordinator;
 
 DefaultLevelMetaAttributes SceneParser::defaultMetaAttributes;
 int SceneParser::tagID = 0;
+int SceneParser::throwAwayID = 0;
 
 void SceneParser::ParseSceneFile(const std::string &filePath) {
     std::ifstream file(filePath);
@@ -82,8 +83,13 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             std::string texturePath;
             Tag tag;
 
-            ss >> model.modelName >> transform.Position.x >> transform.Position.y >> transform.Position.z >> transform.
+
+            ss >> throwAwayID >> model.modelName >> transform.Position.x >> transform.Position.y >> transform.Position.z
+                    >> transform.
                     Scale.x >> transform.Scale.y >> transform.Scale.z >> texturePath;
+
+            // ss >> model.modelName >> transform.Position.x >> transform.Position.y >> transform.Position.z >> transform.
+            //         Scale.x >> transform.Scale.y >> transform.Scale.z >> texturePath;
 
 
             size_t lastSlash = model.modelName.find_last_of('/');
@@ -122,7 +128,7 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             ModelComponent model;
             Tag tag;
 
-            ss >> model.modelName >> transform.Position.x >> transform.Position.y >>
+            ss >> throwAwayID >> model.modelName >> transform.Position.x >> transform.Position.y >>
                     transform.Position.z >> transform.Scale.x >> transform.Scale.y >> transform.Scale.z;
 
             tag.tagName = "Player" + std::to_string(playerId);
@@ -144,9 +150,6 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
     return &LevelManager::levels[level.ID];
 }
 
-void SceneParser::UpdateLevel(const std::string &levelFilepath) {
-    std::cout << "Current level is: " << LevelManager::activeLevel->ID << std::endl;
-}
 
 void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<LevelFileData> &fileData) {
     std::cout << "Writing to level: " << LevelManager::activeLevel->ID << " at filepath: " << LevelManager::scenes[
@@ -187,7 +190,7 @@ void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<Lev
         // This is a *really* inefficient way to do it, but, hey: 'Make it work --> Make it right --> Make it fast'
         if (fileData[i].objectType == ObjectType::STATIC) {
             newLevelFile << "#M ";
-            newLevelFile << std::setw(width) << fileData[i].modelPath
+            newLevelFile << std::setw(width) << fileData[i].ID << std::setw(width) << fileData[i].modelPath
                     << std::setw(width) << vec3(fileData[i].transform.Position)
                     << std::setw(width) << vec3(fileData[i].transform.Scale)
                     << fileData[i].texturePath << "\n";
@@ -195,7 +198,7 @@ void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<Lev
 
         if (fileData[i].objectType == ObjectType::PLAYER) {
             newLevelFile << "#PlayerInfo ";
-            newLevelFile << std::setw(width) << fileData[i].modelPath
+            newLevelFile << std::setw(width) << fileData[i].ID << std::setw(width) << fileData[i].modelPath
                     << std::setw(width) << vec3(fileData[i].transform.Position)
                     << std::setw(width) << vec3(fileData[i].transform.Scale)
                     << fileData[i].texturePath << "\n";
@@ -206,7 +209,9 @@ void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<Lev
 void SceneParser::CreateLevelObject() {
     std::ofstream levelFile(LevelManager::scenes[LevelManager::activeLevel->ID].levelFilepath, std::ios::app);
 
-    levelFile << "#M models/backpack/backpack.obj       0 0 0                             1 1 1                              models/backpack/diffuse.jpg\n";
+    Entity entity = gCoordinator.CreateEntity();
+    levelFile << "#M " << entity <<
+            " models/backpack/backpack.obj       0 0 0                             1 1 1                              models/backpack/diffuse.jpg\n";
 
     Model::Load("models/backpack/backpack.obj");
 
@@ -225,7 +230,6 @@ void SceneParser::CreateLevelObject() {
                    std::to_string(tagID));
     tag.objectType = ObjectType::STATIC;
 
-    Entity entity = gCoordinator.CreateEntity();
     gCoordinator.AddComponent(entity, tag);
     gCoordinator.AddComponent(entity, transform);
     gCoordinator.AddComponent(entity, model);
@@ -234,3 +238,11 @@ void SceneParser::CreateLevelObject() {
 
     tagID++;
 }
+
+void SceneParser::DeleteLevelObject(Entity entity) {
+    auto &entities = LevelManager::activeLevel->entities;
+    entities.erase(std::remove(entities.begin(), entities.end(), entity), entities.end());
+    gCoordinator.DestroyEntity(entity);
+}
+
+

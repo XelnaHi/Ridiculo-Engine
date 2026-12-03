@@ -17,6 +17,11 @@
 
 extern Coordinator gCoordinator;
 
+namespace {
+    Entity entityToDelete = MAX_ENTITIES;
+    bool shouldDeleteEntity = false;
+}
+
 void WorldEditor::ShowWorldWindow(bool *p_open) {
     worldEntities.clear();
 
@@ -32,11 +37,11 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
         auto &modelComp = gCoordinator.GetComponent<ModelComponent>(entity);
 
 
-
         if (gCoordinator.HasComponent<TextureComponent>(entity)) {
             auto &textureComp = gCoordinator.GetComponent<TextureComponent>(entity);
             fileData.texturePath = textureComp.path;
         }
+        fileData.ID = entity;
         fileData.objectType = tag.objectType;
         fileData.transform = transform;
         fileData.modelPath = modelComp.modelName;
@@ -61,11 +66,21 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             transform.Position.z = vec3[2];
 
 
-            worldEntities[entity].transform = transform;
+            worldEntities.back().transform = transform;
+
+            if (ImGui::Button("Delete Entity")) {
+                entityToDelete = entity;
+                shouldDeleteEntity = true;
+            }
         }
 
 
         ImGui::PopID();
+    }
+
+    if (shouldDeleteEntity) {
+        SceneParser::DeleteLevelObject(entityToDelete);
+        shouldDeleteEntity = false;
     }
 
     if (ImGui::Button("Create Entity")) {
@@ -75,8 +90,6 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
     if (ImGui::Button("Save Level")) {
         SceneParser::WriteEntityToFile("", worldEntities);
     }
-
-
 
 
     ImGui::End();
