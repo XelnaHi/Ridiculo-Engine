@@ -13,6 +13,7 @@
 #include "../../ECS/Components/TransformComponent.h"
 #include "../../ECS/Components/TextureComponent.h"
 #include "../../ECS/Coordinator/Coordinator.h"
+#include "../../model_loader/Model.h"
 #include "../../model_loader/TextureLoader.h"
 #include "../../SceneParser/SceneParser.h"
 
@@ -82,15 +83,41 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
                 ImGui::SeparatorText("TEXTURE (DIFFUSE)");
 
                 if (ImGui::BeginListBox("listbox1", ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
-                    for (auto const &[name, texID]: cachedTextureList) {
+                    for (auto const &[path, texID]: cachedTextureList) {
                         auto &texComp = gCoordinator.GetComponent<TextureComponent>(entity);
 
-                        const bool isSelected = (texComp.path == name);
+                        const bool isSelected = (texComp.path == path);
 
-                        if (ImGui::Selectable(name.c_str(), isSelected)) {
-                            texComp.path = name;
+                        if (ImGui::Selectable(path.c_str(), isSelected)) {
+                            texComp.path = path;
                             texComp.textureID = texID;
-                            worldEntities.back().texturePath = name;
+                            worldEntities.back().texturePath = path;
+                        }
+
+                        if (isSelected) {
+                            ImGui::SetItemDefaultFocus();
+                        }
+                    }
+
+                    ImGui::EndListBox();
+                }
+            }
+
+            auto cachedModelsList = Model::GetModels();
+
+            if (gCoordinator.HasComponent<ModelComponent>(entity)) {
+                ImGui::SeparatorText("MODELS");
+
+                if (ImGui::BeginListBox("listbox2", ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
+                    for (auto const &[path, model]: cachedModelsList) {
+                        auto &mc = gCoordinator.GetComponent<ModelComponent>(entity);
+
+                        const bool isSelected = (mc.modelName == path);
+
+                        if (ImGui::Selectable(path.c_str(), isSelected)) {
+                            std::cout << "mc.ModelName: " << mc.modelName << ", path: " << path << std::endl;
+                            mc.modelName = path;
+                            worldEntities.back().modelPath = path;
                         }
 
                         if (isSelected) {

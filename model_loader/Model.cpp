@@ -155,6 +155,10 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene) {
     return Mesh(vertices, indices, textures);
 }
 
+std::unordered_map<std::string, Model *> Model::GetModels() {
+    return cachedModels;
+}
+
 
 Model *Model::GetModel(const std::string &key) {
     auto cachedModel = cachedModels.find(key);
