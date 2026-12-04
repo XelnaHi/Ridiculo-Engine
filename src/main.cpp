@@ -215,7 +215,6 @@ int main() {
         ImGui::NewFrame();
         // ImGui::ShowDemoWindow();
 
-        WorldEditor::ShowWorldWindow();
 
 
         GLint viewportWidth = Config::SCR_WIDTH / GameState::players.size();
@@ -224,23 +223,20 @@ int main() {
             PlayerInput input = GameState::players[i].controller.PollInput(inputSystem);
             GameState::players[i].player->update(input, deltaTime);
         }
-
+        rotationSystem->RotateHorizontally(deltaTime);
+        positionSyncSystem->SyncPositions(deltaTime);
 
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-        // Rendering
-        ImGui::Render();
-
-        rotationSystem->RotateHorizontally(deltaTime);
-
-        positionSyncSystem->SyncPositions(deltaTime);
+        WorldEditor::ShowWorldWindow();
         for (int i = 0; i < GameState::players.size(); ++i) {
             Renderer::Render(viewportWidth, i, GameState::players[i].player->camera, Shader::shaderMap, *renderSystem);
         }
 
 
+        // Rendering
+        ImGui::Render();
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
 

@@ -13,15 +13,18 @@ public:
     void SyncPositions(float deltaTime) {
         for (auto const &entity: mEntities) {
             auto playerComp = gCoordinator.GetComponent<PlayerComponent>(entity);
-           const unsigned int playerID = playerComp.slot;
+            const unsigned int playerID = playerComp.slot;
 
             const Camera &cam = GameState::players[playerID].player->camera;
             const glm::vec3 cameraPos = cam.Position;
             const glm::vec3 cameraRot = cam.Front;
 
-            auto& transform = gCoordinator.GetComponent<TransformComponent>(entity);
+            auto &transform = gCoordinator.GetComponent<TransformComponent>(entity);
             transform.Position = cameraPos;
-            transform.yaw = glm::degrees(atan2(cameraRot.x, cameraRot.z));
+
+            transform.Rotation.y = glm::degrees(atan2(cameraRot.x, cameraRot.z));
+            transform.Rotation.x = -glm::degrees(asin(glm::clamp(cameraRot.y, -1.0f, 1.0f))); // pitch
+            transform.Rotation.z = 0.0f;
         }
     }
 };
