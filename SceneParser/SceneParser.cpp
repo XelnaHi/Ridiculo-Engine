@@ -4,6 +4,7 @@
 
 #include "SceneParser.h"
 
+#include <algorithm>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -83,14 +84,12 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             std::string texturePath;
             Tag tag;
 
-
-            ss >> throwAwayID >> model.modelName >> transform.Position.x >> transform.Position.y >> transform.Position.z
-                    >> transform.
-                    Scale.x >> transform.Scale.y >> transform.Scale.z >> texturePath;
-
-            // ss >> model.modelName >> transform.Position.x >> transform.Position.y >> transform.Position.z >> transform.
-            //         Scale.x >> transform.Scale.y >> transform.Scale.z >> texturePath;
-
+            // Column order: ID, model, position, scale, rotation, [texture]
+            ss >> throwAwayID >> model.modelName
+                    >> transform.Position.x >> transform.Position.y >> transform.Position.z
+                    >> transform.Scale.x >> transform.Scale.y >> transform.Scale.z
+                    >> transform.Rotation.x >> transform.Rotation.y >> transform.Rotation.z
+                    >> texturePath;
 
             size_t lastSlash = model.modelName.find_last_of('/');
             size_t lastPunctuation = model.modelName.find_last_of('.');
@@ -115,7 +114,6 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
                 gCoordinator.AddComponent(entity, RotationComponent());
             }
 
-
             level.entities.push_back(entity);
 
             // TODO: Implement ComponentType-specific tag field.
@@ -128,8 +126,11 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             ModelComponent model;
             Tag tag;
 
-            ss >> throwAwayID >> model.modelName >> transform.Position.x >> transform.Position.y >>
-                    transform.Position.z >> transform.Scale.x >> transform.Scale.y >> transform.Scale.z;
+            // Column order: ID, model, position, scale, rotation
+            ss >> throwAwayID >> model.modelName
+                    >> transform.Position.x >> transform.Position.y >> transform.Position.z
+                    >> transform.Scale.x >> transform.Scale.y >> transform.Scale.z
+                    >> transform.Rotation.x >> transform.Rotation.y >> transform.Rotation.z;
 
             tag.tagName = "Player" + std::to_string(playerId);
             tag.objectType = ObjectType::PLAYER;
@@ -163,7 +164,7 @@ void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<Lev
 
     const int width = 35;
 
-    // Define callback for parsing vec3's such as position and scale.
+    // Define callback for parsing vec3's such as position, scale and rotation.
     auto vec3 = [](const glm::vec3 &v) {
         std::ostringstream s;
         s << v.x << " " << v.y << " " << v.z;
@@ -193,6 +194,7 @@ void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<Lev
             newLevelFile << std::setw(width) << fileData[i].ID << std::setw(width) << fileData[i].modelPath
                     << std::setw(width) << vec3(fileData[i].transform.Position)
                     << std::setw(width) << vec3(fileData[i].transform.Scale)
+                    << std::setw(width) << vec3(fileData[i].transform.Rotation)
                     << fileData[i].texturePath << "\n";
         }
 
@@ -201,6 +203,7 @@ void SceneParser::WriteEntityToFile(const std::string &filePath, std::vector<Lev
             newLevelFile << std::setw(width) << fileData[i].ID << std::setw(width) << fileData[i].modelPath
                     << std::setw(width) << vec3(fileData[i].transform.Position)
                     << std::setw(width) << vec3(fileData[i].transform.Scale)
+                    << std::setw(width) << vec3(fileData[i].transform.Rotation)
                     << fileData[i].texturePath << "\n";
         }
     }
@@ -210,14 +213,21 @@ void SceneParser::CreateLevelObject() {
     std::ofstream levelFile(LevelManager::scenes[LevelManager::activeLevel->ID].levelFilepath, std::ios::app);
 
     Entity entity = gCoordinator.CreateEntity();
+
+    // Column order: ID, model, position, scale, rotation, texture
     levelFile << "#M " << entity <<
-            " models/backpack/backpack.obj       0 0 0                             1 1 1                              models/backpack/diffuse.jpg\n";
+            " models/backpack/backpack.obj       "
+            "0 0 0                             "
+            "1 1 1                              "
+            "0 0 0                              "
+            "models/backpack/diffuse.jpg\n";
 
     Model::Load("models/backpack/backpack.obj");
 
     TransformComponent transform;
     transform.Position = glm::vec3(0.0f);
     transform.Scale = glm::vec3(1.0f);
+    transform.Rotation = glm::vec3(0.0f);
 
     ModelComponent model{"models/backpack/backpack.obj"};
     std::string texturePath{"models/backpack/diffuse.jpg"};
@@ -244,5 +254,3 @@ void SceneParser::DeleteLevelObject(Entity entity) {
     entities.erase(std::remove(entities.begin(), entities.end(), entity), entities.end());
     gCoordinator.DestroyEntity(entity);
 }
-
-

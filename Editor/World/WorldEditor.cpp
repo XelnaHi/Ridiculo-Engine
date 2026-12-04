@@ -58,23 +58,34 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             static ImGuiSliderFlags flags = ImGuiSliderFlags_None;
             const ImGuiSliderFlags slider_flags = (flags & ~ImGuiSliderFlags_WrapAround);
 
-            float vec3[3] = {transform.Position.x, transform.Position.y, transform.Position.z};
+            float pos[3] = {transform.Position.x, transform.Position.y, transform.Position.z};
+            float scale[3] = {transform.Scale.x, transform.Scale.y, transform.Scale.z};
+            float rot[3] = {transform.Rotation.x, transform.Rotation.y, transform.Rotation.z};
 
             ImGui::Text("Position");
-            ImGui::DragFloat3("Position", vec3, 0.01f, -FLT_MAX, +FLT_MAX, NULL, slider_flags);
+            ImGui::DragFloat3("Position", pos, 0.01f, -FLT_MAX, +FLT_MAX, NULL, slider_flags);
 
 
-            transform.Position.x = vec3[0];
-            transform.Position.y = vec3[1];
-            transform.Position.z = vec3[2];
+            transform.Position.x = pos[0];
+            transform.Position.y = pos[1];
+            transform.Position.z = pos[2];
 
+
+            ImGui::Text("Scale");
+            ImGui::DragFloat3("Scale", scale, 0.01f, -FLT_MAX, +FLT_MAX, NULL, slider_flags);
+
+            transform.Scale.x = scale[0];
+            transform.Scale.y = scale[1];
+            transform.Scale.z = scale[2];
+
+            ImGui::Text("Rotation");
+            ImGui::DragFloat3("Rotation", rot, 0.05f, -FLT_MAX, +FLT_MAX, NULL, slider_flags);
+
+            transform.Rotation.x = rot[0];
+            transform.Rotation.y = rot[1];
+            transform.Rotation.z = rot[2];
 
             worldEntities.back().transform = transform;
-
-            if (ImGui::Button("Delete Entity")) {
-                entityToDelete = entity;
-                shouldDeleteEntity = true;
-            }
 
 
             auto cachedTextureList = TextureLoader::GetCachedTextures();
@@ -82,7 +93,7 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             if (gCoordinator.HasComponent<TextureComponent>(entity)) {
                 ImGui::SeparatorText("TEXTURE (DIFFUSE)");
 
-                if (ImGui::BeginListBox("listbox1", ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
+                if (ImGui::BeginListBox("##DiffuseTextureList", ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
                     for (auto const &[path, texID]: cachedTextureList) {
                         auto &texComp = gCoordinator.GetComponent<TextureComponent>(entity);
 
@@ -108,7 +119,7 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             if (gCoordinator.HasComponent<ModelComponent>(entity)) {
                 ImGui::SeparatorText("MODELS");
 
-                if (ImGui::BeginListBox("listbox2", ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
+                if (ImGui::BeginListBox("##ModelsList", ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
                     for (auto const &[path, model]: cachedModelsList) {
                         auto &mc = gCoordinator.GetComponent<ModelComponent>(entity);
 
@@ -126,6 +137,11 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
                     }
 
                     ImGui::EndListBox();
+                }
+
+                if (ImGui::Button("Delete Entity")) {
+                    entityToDelete = entity;
+                    shouldDeleteEntity = true;
                 }
             }
         }
