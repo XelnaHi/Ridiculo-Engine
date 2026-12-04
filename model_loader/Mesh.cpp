@@ -41,7 +41,7 @@ Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std:
     uniform sampler2D texture_specular1;
     uniform sampler2D texture_specular2;
  */
-void Mesh::draw(Shader &shader, const glm::vec3 &pos, float rot, const glm::vec3 &scale,
+void Mesh::draw(Shader &shader, const glm::vec3 &pos, const glm::vec3& rot, const glm::vec3 &scale,
                 unsigned int overrideDiffuseID) {
     unsigned int diffuseNr = 1;
     unsigned int specularNr = 1;
@@ -51,7 +51,9 @@ void Mesh::draw(Shader &shader, const glm::vec3 &pos, float rot, const glm::vec3
 
     glm::mat4 model(1.0f);
     model = glm::translate(model, pos);
-    model = glm::rotate(model, glm::radians(rot), glm::vec3(0, 1, 0));
+    model = glm::rotate(model, glm::radians(rot.y), glm::vec3(0, 1, 0));
+    model = glm::rotate(model, glm::radians(rot.x), glm::vec3(1, 0, 0));
+    model = glm::rotate(model, glm::radians(rot.z), glm::vec3(0, 0, 1));
     model = glm::scale(model, scale);
     glUniformMatrix4fv(glGetUniformLocation(shader.ID, "u_model"), 1, GL_FALSE, glm::value_ptr(model));
 

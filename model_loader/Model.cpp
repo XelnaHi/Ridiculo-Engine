@@ -36,9 +36,9 @@ Model * Model::Load(const std::string &path) {
     return model;
 }
 
-void Model::draw(Shader &shader, const glm::vec3 &pos, float rot, const glm::vec3 &scale, unsigned int overrideDiffuseID) {
+void Model::draw(Shader &shader, const glm::vec3 &pos, const glm::vec3 &rotation, const glm::vec3 &scale, unsigned int overrideDiffuseID) {
     for (unsigned int i = 0; i < meshes.size(); i++) {
-        meshes[i].draw(shader, pos, rot, scale, overrideDiffuseID);
+        meshes[i].draw(shader, pos, rotation, scale, overrideDiffuseID);
     }
 }
 

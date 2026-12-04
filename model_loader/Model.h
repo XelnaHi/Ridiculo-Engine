@@ -21,8 +21,8 @@ public:
 
     static Model *Load(const std::string &path);
 
-    void draw(Shader &shader, const glm::vec3 &pos, float rot, const glm::vec3 &scale = glm::vec3(1.0f, 1.0f, 1.0f),
-              unsigned int overrideDiffuseID = 0);
+    void draw(Shader &shader, const glm::vec3 &pos, const glm::vec3 &rot,
+              const glm::vec3 &scale, unsigned int overrideDiffuseID = 0);
 
     std::string objModelName;
 

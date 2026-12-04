@@ -7,8 +7,9 @@
 #include "glm/glm.hpp"
 
 struct TransformComponent {
-    glm::vec3 Position;
-    glm::vec3 Scale;
+    glm::vec3 Position{0.0f};
+    glm::vec3 Scale{1.0f};
+    glm::vec3 Rotation{0.0f};
     float yaw{};
 
     /* Leaving rotation out of ECS conversion because I feel I might need to think harder here

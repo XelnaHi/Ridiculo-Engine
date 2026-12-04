@@ -41,7 +41,7 @@ public:
             Model *model = Model::GetModel(modelComp.modelName);
 
             if (model) {
-                model->draw(shader, transform.Position, transform.yaw, transform.Scale, overrideDiffuseID);
+                model->draw(shader, transform.Position, transform.Rotation, transform.Scale, overrideDiffuseID);
             }
         }
     }
