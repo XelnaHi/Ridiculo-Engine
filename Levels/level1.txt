@@ -1,13 +1,14 @@
 //Level ID
-#ID 0 
+#ID 0
 
-//Model Path                         Position                           Scale                              Texture                            Rotation
+//Type        ID    Model Path                               Position               Scale                  Rotation               Texture
 
-#M 0                                  models/suzanne/Suzanne.obj         -1.18 3 -2                         1 1 1                              40.65 0 0                          models/backpack/specular.jpg
-#M 1                                  models/backpack/backpack.obj       2 0 -2                             1 1 1                              0 0 0                              models/backpack/diffuse.jpg
-#M 2                                  models/backpack/backpack.obj       -2 -1 -2                           1 1 1                              0 0 0                              models/backpack/diffuse.jpg
-#PlayerInfo 3                                  models/suzanne/Suzanne.obj         -3 0 10                            0.5 0.5 0.5                        0 -180 0
-#PlayerInfo 4                                  models/mcCree/mccreescetchfab.obj  3 0 10                             0.5 0.5 0.5                        0 -180 0
-#M 5                                  models/backpack/backpack.obj       -3.92 0 0                          1 1 1                              0 0 0                              models/backpack/diffuse.jpg
-#M 6                                  models/backpack/backpack.obj       0 -2.82 0                          1 1 1                              0 0 0                              
-#M 7                                  models/suzanne/Suzanne.obj         4.33 0.77 0                        1 1 1                              0 0 0                              
+#M            0     models/suzanne/Suzanne.obj               -1.18 3 -2             1 1 1                  40.65 0 0              models/backpack/specular.jpg
+#M            1     models/backpack/backpack.obj             2 0 -2                 1 1 1                  0 0 0                  models/backpack/diffuse.jpg
+#M            2     models/backpack/backpack.obj             -2 -1 -2               1 1 1                  0 0 0                  models/backpack/diffuse.jpg
+#PlayerInfo   3     models/suzanne/Suzanne.obj               -3 0 10                0.5 0.5 0.5            0 -180 0
+#PlayerInfo   4     models/mcCree/mccreescetchfab.obj        3 0 10                 0.5 0.5 0.5            0 -180 0
+#M            5     models/backpack/backpack.obj             -3.92 0 0              1 1 1                  0 0 0                  models/backpack/diffuse.jpg
+#M            6     models/backpack/backpack.obj             0 -2.82 0              1 1 1                  0 0 0
+#M            7     models/suzanne/Suzanne.obj               4.33 0.77 0            1 1 1                  0 0 0
+#M            8     models/backpack/backpack.obj             0 0 0                  1 1 1                  0 0 0

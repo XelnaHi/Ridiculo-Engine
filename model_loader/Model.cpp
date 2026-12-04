@@ -139,10 +139,22 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene) {
     }
 
     // Process material
-    if (mesh->mMaterialIndex >= 0) {
+    if (mesh->mMaterialIndex >= 1) {
         aiMaterial *material = scene->mMaterials[mesh->mMaterialIndex];
 
         std::vector<Texture> diffuseMaps = TextureLoader::loadMaterialTextures(directory, material, aiTextureType_DIFFUSE, "texture_diffuse", textures_loaded);
+
+        // The .obj file can still have defined material files, which means that 'mesh->mMaterialIndex' might still be >= 1. That's why
+        // I have chosen to check if the TextureLoader returns size.empty to determine that a texture was in fact not
+        // loaded. If that happens, we directly called the helper function TextureFromFile(..) and supply the directory
+        // and path for the default texture.
+        if (diffuseMaps.empty()) {
+            Texture fallback;
+            fallback.ID = TextureLoader::TextureFromFile("defaultTexture.jpg", "textures"); // use your actual filename
+            fallback.Type = "texture_diffuse";
+            fallback.Path = "textures/defaultTexture.jpg";
+            diffuseMaps.push_back(fallback);
+        }
         textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
 
         std::vector<Texture> specularMaps = TextureLoader::loadMaterialTextures(directory, material, aiTextureType_SPECULAR, "texture_specular", textures_loaded);

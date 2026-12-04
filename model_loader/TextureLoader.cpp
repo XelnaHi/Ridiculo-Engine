@@ -10,6 +10,7 @@
 #include "../stb/stb_image.h"
 
 std::unordered_map<std::string, unsigned int> TextureLoader::cachedTextures{};
+bool doesTextureCacheExist(std::vector<Texture> textures, std::vector<Texture> &textures_loaded);
 
 /*
  * A helper function that iterates over all the texture locations of the given texture type, retrieves the texture's file location and then loads and generates the texture and stores the information in a Vertex struct.
@@ -20,6 +21,25 @@ std::vector<Texture> TextureLoader::loadMaterialTextures(const std::string &dire
                                                          aiTextureType type, std::string typeName, std::vector<Texture> &textures_loaded) {
     std::vector<Texture> textures;
 
+    if (mat == nullptr) {
+        bool skip = doesTextureCacheExist(textures, textures_loaded);
+
+        if (!skip) {
+            Texture texture;
+
+            // Helper function that loads the texture and returns the texture ID.
+            texture.ID = TextureFromFile("defaultTexture.jpg", directory);
+
+            texture.Type = typeName;
+            texture.Path = "textures";
+
+            textures.push_back(texture);
+            textures_loaded.push_back(texture);
+        }
+
+        return textures;
+    }
+
     // GetTextureCount(type) expects a texture type and returns the amount of defined textures of said type.
     for (unsigned int i = 0; i < mat->GetTextureCount(type); i++) {
         aiString str;
@@ -27,17 +47,7 @@ std::vector<Texture> TextureLoader::loadMaterialTextures(const std::string &dire
         // Retrieves the file location of the currently iterated over texture. Stores the result in 'str'.
         mat->GetTexture(type, i, &str);
 
-        bool skip = false;
-        for (unsigned int j = 0; j < textures_loaded.size(); j++) {
-            // strcmp(..) compares two null-terminated strings and returns 0 if they are equal, or a negative value if the first string precedes the second, and a positive value if the first string follows the second.
-            // The comparison is case-sensitive and is basd on the ASCII values of the characters. Returns undefined behavior if one at least one of the strings is not a pointer to a null-terminated string.
-            if (std::strcmp(textures_loaded[j].Path.data(), str.C_Str()) == 0) {
-                // Strings were equal, meaning the texture has already been loaded. Store the loaded texture string.
-                textures.push_back(textures_loaded[j]);
-                skip = true;
-                break;
-            }
-        }
+        bool skip = doesTextureCacheExist(textures, textures_loaded);
 
         if (!skip) {
             Texture texture;
@@ -71,6 +81,8 @@ std::vector<Texture> TextureLoader::loadMaterialTextures(const std::string &dire
 unsigned int TextureLoader::TextureFromFile(const char *path, const std::string &directory, bool gamma) {
     std::string filename = std::string(path);
     filename = directory + '/' + filename;
+
+    std::cout << "texture path: " << filename << std::endl;
 
     if (cachedTextures.contains(filename)) {
         std::cout << "Returning cached Texture ID handle for: " << filename << std::endl;
@@ -115,4 +127,18 @@ unsigned int TextureLoader::TextureFromFile(const char *path, const std::string 
 
 std::unordered_map<std::string, unsigned int>& TextureLoader::GetCachedTextures() {
     return cachedTextures;
+}
+
+bool doesTextureCacheExist(std::vector<Texture> textures, std::vector<Texture> &textures_loaded) {
+    for (unsigned int j = 0; j < textures_loaded.size(); j++) {
+        // strcmp(..) compares two null-terminated strings and returns 0 if they are equal, or a negative value if the first string precedes the second, and a positive value if the first string follows the second.
+        // The comparison is case-sensitive and is basd on the ASCII values of the characters. Returns undefined behavior if one at least one of the strings is not a pointer to a null-terminated string.
+        if (std::strcmp(textures_loaded[j].Path.data(), "textures") == 0) {
+            // Strings were equal, meaning the texture has already been loaded. Store the loaded texture string.
+            textures.push_back(textures_loaded[j]);
+            return true;
+        }
+    }
+    return false;
+
 }
