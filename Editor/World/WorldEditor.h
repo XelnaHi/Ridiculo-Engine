@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <unordered_map>
 
-#include "../../ECS/Entity/Entity.h"
+#include "../../ECS/Systems/RenderSystem.h"
 #include "../../SceneParser/SceneParser.h"
 
 namespace WorldEditor {

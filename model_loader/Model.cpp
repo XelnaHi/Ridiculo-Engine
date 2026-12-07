@@ -4,6 +4,7 @@
 
 #include "Model.h"
 
+#include <filesystem>
 #include <iostream>
 #include <ostream>
 
@@ -25,7 +26,7 @@ Model::Model(const std::string &path) {
     loadModel(path);
 }
 
-Model * Model::Load(const std::string &path) {
+Model *Model::Load(const std::string &path) {
     auto it = cachedModels.find(path);
     if (it != cachedModels.end()) {
         std::cout << "Loaded cached obj model: " << it->second->objModelName << std::endl;
@@ -36,7 +37,8 @@ Model * Model::Load(const std::string &path) {
     return model;
 }
 
-void Model::draw(Shader &shader, const glm::vec3 &pos, const glm::vec3 &rotation, const glm::vec3 &scale, unsigned int overrideDiffuseID) {
+void Model::draw(Shader &shader, const glm::vec3 &pos, const glm::vec3 &rotation, const glm::vec3 &scale,
+                 unsigned int overrideDiffuseID) {
     for (unsigned int i = 0; i < meshes.size(); i++) {
         meshes[i].draw(shader, pos, rotation, scale, overrideDiffuseID);
     }
@@ -57,7 +59,7 @@ void Model::loadModel(const std::string &path) {
         return;
     }
 
-    directory = path.substr(0, path.find_last_of('/'));
+    parentDirectory = path.substr(0, path.find_last_of('/'));
     processNode(scene->mRootNode, scene);
 
     objModelName = scene->mRootNode->mName.C_Str();
@@ -142,7 +144,8 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene) {
     if (mesh->mMaterialIndex >= 1) {
         aiMaterial *material = scene->mMaterials[mesh->mMaterialIndex];
 
-        std::vector<Texture> diffuseMaps = TextureLoader::loadMaterialTextures(directory, material, aiTextureType_DIFFUSE, "texture_diffuse", textures_loaded);
+        std::vector<Texture> diffuseMaps = TextureLoader::loadMaterialTextures(
+            parentDirectory, material, aiTextureType_DIFFUSE, "texture_diffuse", textures_loaded);
 
         // The .obj file can still have defined material files, which means that 'mesh->mMaterialIndex' might still be >= 1. That's why
         // I have chosen to check if the TextureLoader returns size.empty to determine that a texture was in fact not
@@ -157,10 +160,12 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene) {
         }
         textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
 
-        std::vector<Texture> specularMaps = TextureLoader::loadMaterialTextures(directory, material, aiTextureType_SPECULAR, "texture_specular", textures_loaded);
+        std::vector<Texture> specularMaps = TextureLoader::loadMaterialTextures(
+            parentDirectory, material, aiTextureType_SPECULAR, "texture_specular", textures_loaded);
         textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
 
-        std::vector<Texture> normalMaps = TextureLoader::loadMaterialTextures(directory, material, aiTextureType_HEIGHT, "texture_normal", textures_loaded);
+        std::vector<Texture> normalMaps = TextureLoader::loadMaterialTextures(
+            parentDirectory, material, aiTextureType_HEIGHT, "texture_normal", textures_loaded);
         textures.insert(textures.end(), normalMaps.begin(), normalMaps.end());
     }
 
@@ -169,6 +174,62 @@ Mesh Model::processMesh(aiMesh *mesh, const aiScene *scene) {
 
 std::unordered_map<std::string, Model *> Model::GetModels() {
     return cachedModels;
+}
+
+std::vector<std::string> Model::GetModelFiles(std::string parentDirectory) {
+    std::vector<std::string> folders;
+    std::vector<std::string> files;
+
+
+    // Get all subfolders one layer down from parent folder
+    if (!std::filesystem::exists(parentDirectory) || !std::filesystem::is_directory(parentDirectory)) {
+        std::cout << "Tried to query a parent folder that does not exist: " << parentDirectory << std::endl;
+        return folders;
+    }
+
+    for (const auto &entry : std::filesystem::directory_iterator(parentDirectory)) {
+        // If the current iterator is not pointing to a folder, continue to next iteration
+        if (!entry.is_directory()) {
+            continue;
+        }
+
+        folders.push_back("models/" + entry.path().filename().string());
+    }
+
+    for (int i = 0; i < folders.size(); ++i) {
+        if (!std::filesystem::is_directory(folders[i])) {
+            std::cout << "Tried to query a subfolder that doesn't exist: " << folders[i] << std::endl;
+            return {};
+        }
+
+        // Enter each subfolder and push back all .obj files
+        for (const auto& entry : std::filesystem::directory_iterator(folders[i])) {
+            // Skip potential subfolders
+            if (!entry.is_regular_file()) {
+                continue;
+            }
+
+            std::string fileExtension = entry.path().extension().string();
+
+            // Verify that extension is .obj. If not, we skip to next file iteration.
+            if (fileExtension != ".obj") {
+                continue;
+            }
+
+            // if (!cachedModels.contains())
+            std::string filename = entry.path().filename().string();
+            std::cout << filename << std::endl;
+            std::cout << "parent directory: " << parentDirectory << ". folders[i]: " << folders[i] << ". filename: " << filename << std::endl;
+            std::string fullPath = folders[i].append("/").append(filename);
+
+            files.push_back(fullPath);
+
+        }
+
+    }
+
+    return files;
+
 }
 
 

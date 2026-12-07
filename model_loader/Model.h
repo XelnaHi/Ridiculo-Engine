@@ -31,9 +31,17 @@ public:
 
     static std::unordered_map<std::string, Model *> GetModels();
 
+    // I really dont like that this function belongs to Model. This feels like it belongs in some sort of OBJ loader.
+    // I'm getting closer to a real need for refactoring Assimp logic to more separate pieces. The Learnopengl setup for
+    // Assimp model loading is feeling more and more tightly coupled.
+    //--
+    // For now, models always exist within the "models" folder, but that might change later, hence why I take in a
+    // string parameter, used to start our folder/subfolder file search.
+    static std::vector<std::string> GetModelFiles(std::string parentDirectory);
+
 private:
     std::vector<Mesh> meshes;
-    std::string directory;
+    std::string parentDirectory;
     std::vector<Texture> textures_loaded;
 
     void loadModel(const std::string &path);

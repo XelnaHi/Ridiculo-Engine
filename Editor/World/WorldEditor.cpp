@@ -93,7 +93,8 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             if (gCoordinator.HasComponent<TextureComponent>(entity)) {
                 ImGui::SeparatorText("TEXTURE (DIFFUSE)");
 
-                if (ImGui::BeginListBox("##DiffuseTextureList", ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
+                if (ImGui::BeginListBox("##DiffuseTextureList",
+                                        ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
                     for (auto const &[path, texID]: cachedTextureList) {
                         auto &texComp = gCoordinator.GetComponent<TextureComponent>(entity);
 
@@ -161,6 +162,36 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
 
     if (ImGui::Button("Save Level")) {
         SceneParser::WriteEntityToFile("", worldEntities);
+    }
+
+    if (ImGui::CollapsingHeader("Reloaders")) {
+        if (ImGui::Button("Reload OBJ")) {
+            // Get all .obj files by iterating over all files within each subfolder (one layer down) in the 'models'
+            // folder.
+            // --
+            // string literal, so no point in passing a reference
+            std::vector<std::string> objFiles = Model::GetModelFiles("models");
+
+            if (!objFiles.empty()) {
+                for (auto const &objFile: objFiles) {
+                    Model::Load(objFile);
+                }
+            } else {
+                std::cout << "No OBJ files were returned." << std::endl;
+            }
+        }
+
+        if (ImGui::Button("Reload Textures")) {
+            // Get all files, including the file extension, living under 'textures' folder, and store them in a vector
+            std::vector<std::string> textureFiles = TextureLoader::GetFilesInDirectory("textures");
+
+
+            // For the length of the file vector, iteratively call TextureLoader::TextureFromFile,
+            // passing in 'textures' as the folder name argument, and the indexed file path as the path argument
+            for (int i = 0; i < textureFiles.size(); ++i) {
+                TextureLoader::TextureFromFile(textureFiles[i].c_str(), "textures");
+            }
+        }
     }
 
 

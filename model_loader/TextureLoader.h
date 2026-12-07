@@ -20,6 +20,8 @@ public:
 
     static std::unordered_map<std::string, unsigned int>& GetCachedTextures();
 
+    static std::vector<std::string> GetFilesInDirectory(const std::string& directory);
+
 private:
     static std::unordered_map<std::string, unsigned int> cachedTextures;
 };

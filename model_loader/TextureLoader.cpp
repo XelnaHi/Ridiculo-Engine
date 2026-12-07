@@ -4,6 +4,7 @@
 
 #include "TextureLoader.h"
 
+#include <filesystem>
 #include <iostream>
 
 #include "glad/glad.h"
@@ -127,6 +128,27 @@ unsigned int TextureLoader::TextureFromFile(const char *path, const std::string 
 
 std::unordered_map<std::string, unsigned int>& TextureLoader::GetCachedTextures() {
     return cachedTextures;
+}
+
+std::vector<std::string> TextureLoader::GetFilesInDirectory(const std::string &directory) {
+    if (!std::filesystem::exists(directory) || !std::filesystem::is_directory(directory)) {
+        std::cout << "Tried to query something that is not a folder, or a folder that does not exist." << std::endl;
+        return {};
+    }
+
+    std::vector<std::string> textureFiles;
+
+    for (const auto& entry : std::filesystem::directory_iterator(directory)) {
+        // Skip potential subfolders
+        if (!entry.is_regular_file()) {
+            continue;
+        }
+
+        std::string filename = entry.path().filename().string();
+
+        textureFiles.push_back(filename);
+    }
+    return textureFiles;
 }
 
 bool doesTextureCacheExist(std::vector<Texture> textures, std::vector<Texture> &textures_loaded) {
