@@ -10,7 +10,10 @@
 #include "glad/glad.h"
 #include "../stb/stb_image.h"
 
-std::unordered_map<std::string, unsigned int> TextureLoader::cachedTextures{};
+std::unordered_map<std::string, CachedTexture> TextureLoader::cachedTextures{};
+float TextureLoader::PollTimerThreshold = 1.5f;
+float TextureLoader::CurrentPollTimer = 0.0f;
+
 bool doesTextureCacheExist(std::vector<Texture> textures, std::vector<Texture> &textures_loaded);
 
 /*
@@ -19,7 +22,8 @@ bool doesTextureCacheExist(std::vector<Texture> textures, std::vector<Texture> &
  * The material object contains various texture types, such as specular and/or diffuse textures. Assimp prefixes these textures with 'aiTextureType_'.
  */
 std::vector<Texture> TextureLoader::loadMaterialTextures(const std::string &directory, aiMaterial *mat,
-                                                         aiTextureType type, std::string typeName, std::vector<Texture> &textures_loaded) {
+                                                         aiTextureType type, std::string typeName,
+                                                         std::vector<Texture> &textures_loaded) {
     std::vector<Texture> textures;
 
     if (mat == nullptr) {
@@ -67,8 +71,6 @@ std::vector<Texture> TextureLoader::loadMaterialTextures(const std::string &dire
 }
 
 
-
-
 /*
  * This helper function that loads a texture file from a folder assumes that the texture file is located relative to where the model is.
  * Below is an example of how the texture reader expects the .obj, .mtl and textures are expected to be placed;
@@ -87,7 +89,7 @@ unsigned int TextureLoader::TextureFromFile(const char *path, const std::string 
 
     if (cachedTextures.contains(filename)) {
         std::cout << "Returning cached Texture ID handle for: " << filename << std::endl;
-        return cachedTextures[filename];
+        return cachedTextures[filename].textureID;
     }
 
     unsigned int textureID;
@@ -95,6 +97,18 @@ unsigned int TextureLoader::TextureFromFile(const char *path, const std::string 
     // a texture gets bound to.
     glGenTextures(1, &textureID);
 
+    UploadTexture(textureID, filename);
+
+
+    std::filesystem::file_time_type timestamp = std::filesystem::last_write_time(filename);
+    cachedTextures[filename].textureID = textureID;
+    cachedTextures[filename].lastWriteTime = timestamp;
+    cachedTextures[filename].texturePath = path;
+
+    return textureID;
+}
+
+void TextureLoader::UploadTexture(unsigned int id, const std::string &filename) {
     int width, height, nrComponents;
     unsigned char *data = stbi_load(filename.c_str(), &width, &height, &nrComponents, 0);
     if (data) {
@@ -106,7 +120,7 @@ unsigned int TextureLoader::TextureFromFile(const char *path, const std::string 
         else if (nrComponents == 4)
             format = GL_RGBA;
 
-        glBindTexture(GL_TEXTURE_2D, textureID);
+        glBindTexture(GL_TEXTURE_2D, id);
         glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
         glGenerateMipmap(GL_TEXTURE_2D);
 
@@ -117,16 +131,12 @@ unsigned int TextureLoader::TextureFromFile(const char *path, const std::string 
 
         stbi_image_free(data);
     } else {
-        std::cout << "Texture failed to load at path: " << path << std::endl;
+        std::cout << "Texture failed to load at path: " << filename << std::endl;
         stbi_image_free(data);
     }
-
-    cachedTextures[filename] = textureID;
-
-    return textureID;
 }
 
-std::unordered_map<std::string, unsigned int>& TextureLoader::GetCachedTextures() {
+std::unordered_map<std::string, CachedTexture> &TextureLoader::GetCachedTextures() {
     return cachedTextures;
 }
 
@@ -138,7 +148,7 @@ std::vector<std::string> TextureLoader::GetFilesInDirectory(const std::string &d
 
     std::vector<std::string> textureFiles;
 
-    for (const auto& entry : std::filesystem::directory_iterator(directory)) {
+    for (const auto &entry: std::filesystem::directory_iterator(directory)) {
         // Skip potential subfolders
         if (!entry.is_regular_file()) {
             continue;
@@ -151,6 +161,48 @@ std::vector<std::string> TextureLoader::GetFilesInDirectory(const std::string &d
     return textureFiles;
 }
 
+void TextureLoader::PollTextureUpdates(const float deltaTime) {
+    CurrentPollTimer += deltaTime;
+    if (CurrentPollTimer >= PollTimerThreshold) {
+        UpdateTextures("textures");
+        CurrentPollTimer = 0.0f;
+    }
+}
+
+void TextureLoader::UpdateTextures(const std::string &folder) {
+    namespace fs = std::filesystem;
+    std::error_code ec;
+
+    for (const auto &entry: fs::directory_iterator(folder, ec)) {
+        if (!entry.is_regular_file(ec)) {
+            continue;
+        }
+
+        const std::string key = folder + '/' + entry.path().filename().string();
+        const std::filesystem::file_time_type lastWritten = entry.last_write_time(ec);
+
+        // Returns an iterator to the matching entry.
+        auto textureIterator = cachedTextures.find(key);
+
+        // Texture not yet present within the cache, meaning it is likely a newly added texture
+        if (textureIterator == cachedTextures.end()) {
+            std::string textureName = entry.path().filename().string();
+            // Upload the texture and cache it.
+            TextureFromFile(textureName.c_str(), folder);
+        }
+        // Pre-existing texture has been modified.
+        else if (lastWritten > textureIterator->second.lastWriteTime) {
+
+            // Update (upload) new texture data to the same texture slot
+            UploadTexture(textureIterator->second.textureID, key);
+
+            // Update the 'last written' timestamp for the texture
+            textureIterator->second.lastWriteTime = lastWritten;
+        }
+    }
+}
+
+
 bool doesTextureCacheExist(std::vector<Texture> textures, std::vector<Texture> &textures_loaded) {
     for (unsigned int j = 0; j < textures_loaded.size(); j++) {
         // strcmp(..) compares two null-terminated strings and returns 0 if they are equal, or a negative value if the first string precedes the second, and a positive value if the first string follows the second.
@@ -162,5 +214,4 @@ bool doesTextureCacheExist(std::vector<Texture> textures, std::vector<Texture> &
         }
     }
     return false;
-
 }

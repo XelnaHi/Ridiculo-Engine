@@ -95,14 +95,14 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
 
                 if (ImGui::BeginListBox("##DiffuseTextureList",
                                         ImVec2(-FLT_MIN, 5 * ImGui::GetTextLineHeightWithSpacing()))) {
-                    for (auto const &[path, texID]: cachedTextureList) {
+                    for (auto const &[path, cachedTexture]: cachedTextureList) {
                         auto &texComp = gCoordinator.GetComponent<TextureComponent>(entity);
 
                         const bool isSelected = (texComp.path == path);
 
                         if (ImGui::Selectable(path.c_str(), isSelected)) {
                             texComp.path = path;
-                            texComp.textureID = texID;
+                            texComp.textureID = cachedTexture.textureID;
                             worldEntities.back().texturePath = path;
                         }
 
@@ -168,9 +168,7 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
         if (ImGui::Button("Reload OBJ")) {
             // Get all .obj files by iterating over all files within each subfolder (one layer down) in the 'models'
             // folder.
-            // --
-            std::string parentDir = "models";
-            std::vector<std::string> objFiles = Model::GetModelFiles(parentDir);
+            std::vector<std::string> objFiles = Model::GetModelFiles("models");
 
             if (!objFiles.empty()) {
                 for (auto const &objFile: objFiles) {

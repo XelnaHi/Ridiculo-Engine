@@ -4,6 +4,7 @@
 
 #ifndef RIDICULOENGINE_MESH_H
 #define RIDICULOENGINE_MESH_H
+#include <filesystem>
 #include <string>
 #include <vector>
 
@@ -23,6 +24,9 @@ struct Texture {
     unsigned int ID;
     std::string Type;
     std::string Path;
+
+    // Used to determine if a file has been modified more recently and thus is eligible for hot reloading.
+    std::filesystem::file_time_type lastWriteTime;
 };
 
 

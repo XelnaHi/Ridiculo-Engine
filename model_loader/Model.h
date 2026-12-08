@@ -38,7 +38,7 @@ public:
     //--
     // For now, models always exist within the "models" folder, but that might change later, hence why I take in a
     // string parameter, used to start our folder/subfolder file search.
-    static std::vector<std::string> GetModelFiles(std::string& parentDirectory);
+    static std::vector<std::string> GetModelFiles(const std::string& parentDirectory);
 
     static void PollObjUpdates();
 

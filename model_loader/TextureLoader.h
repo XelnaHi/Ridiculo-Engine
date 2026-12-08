@@ -12,18 +12,38 @@
 #include "assimp/material.h"
 
 
+struct CachedTexture {
+    unsigned int textureID{};
+    std::string texturePath;
+    std::filesystem::file_time_type lastWriteTime{};
+
+    [[nodiscard]] bool isStale() const {
+        std::error_code ec;
+        const auto timeOnDisk = std::filesystem::last_write_time(texturePath, ec);
+
+        return !ec && timeOnDisk > lastWriteTime;
+    }
+};
+
 class TextureLoader {
 public:
     static std::vector<Texture> loadMaterialTextures(const std::string& directory, aiMaterial *mat, aiTextureType type, std::string typeName, std::vector<Texture> &loaded_textures);
 
     static unsigned int TextureFromFile(const char *path, const std::string &directory, bool gamma = false);
+    static void UploadTexture(unsigned int id, const std::string &filename);
 
-    static std::unordered_map<std::string, unsigned int>& GetCachedTextures();
+    static std::unordered_map<std::string, CachedTexture>& GetCachedTextures();
 
     static std::vector<std::string> GetFilesInDirectory(const std::string& directory);
 
+
+    static void PollTextureUpdates(float deltaTime);
+
 private:
-    static std::unordered_map<std::string, unsigned int> cachedTextures;
+    static float PollTimerThreshold;
+    static float CurrentPollTimer;
+    static void UpdateTextures(const std::string &folder);
+    static std::unordered_map<std::string, CachedTexture> cachedTextures;
 };
 
 

@@ -185,8 +185,7 @@ std::unordered_map<std::string, Model *> Model::GetModels() {
 }
 
 void Model::PollObjUpdates() {
-    std::string parentDir = "models";
-    std::vector<std::string> objFiles = GetModelFiles(parentDir);
+    std::vector<std::string> objFiles = GetModelFiles("models");
 
     for (int i = 0; i < objFiles.size(); ++i) {
 
@@ -227,7 +226,7 @@ void Model::PollObjUpdates() {
     }
 }
 
-std::vector<std::string> Model::GetModelFiles(std::string& parentDirectory) {
+std::vector<std::string> Model::GetModelFiles(const std::string& parentDirectory) {
     std::vector<std::string> folders;
     std::vector<std::string> files;
 
@@ -278,7 +277,6 @@ std::vector<std::string> Model::GetModelFiles(std::string& parentDirectory) {
     }
 
     return files;
-
 }
 
 

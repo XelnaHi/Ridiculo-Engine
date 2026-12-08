@@ -35,6 +35,7 @@
 #include "../ECS/Systems/RenderSystem.h"
 #include "../ECS/Systems/RotationSystem.h"
 #include "../Editor/World/WorldEditor.h"
+#include "../model_loader/TextureLoader.h"
 
 
 void error_callback(int error, const char *description);
@@ -214,6 +215,8 @@ int main() {
             Model::CurrentPollTimer = 0.0f;
         }
         Model::CurrentPollTimer += deltaTime;
+
+        TextureLoader::PollTextureUpdates(deltaTime);
 
         // Start ImGui frame
         ImGui_ImplOpenGL3_NewFrame();
