@@ -145,25 +145,3 @@ void Shader::setColorRGBA(const std::string &name, float r, float g, float b, fl
     glUniform4f(glGetUniformLocation(ID, name.c_str()), r, g, b, a);
 }
 
-void Shader::drawTriangle(float xScale, float yScale, float xOffset, float yOffset, float invert, float r, float g, float b, float translateY, float translateX) const {
-    glUseProgram(ID);
-    setFloat("u_xScale", xScale);
-    setFloat("u_yScale", yScale);
-
-    setFloat("u_xOffset", xOffset);
-    setFloat("u_yOffset", yOffset);
-
-    setInt("u_invert", invert);
-
-    setFloat("u_translateX", translateX);
-    setFloat("u_translateY", translateY);
-
-    setColorRGBA("u_Color", r, g, b, 1.f);
-    glDrawArrays(GL_TRIANGLES, 0, 3);
-}
-
-void Shader::drawRect(float xScale, float yScale, float xOffset, float yOffset,  float r, float g, float b, float translateY, float translateX) const {
-    glUseProgram(ID);
-    drawTriangle(xScale, yScale, 0.f, 0.f, 1.f, r, g, b, translateY, translateX);
-    drawTriangle(xScale, yScale, 0.f, yOffset, -1.f, r, g, b, translateY, translateX);
-}

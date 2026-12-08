@@ -31,10 +31,6 @@ public:
     void setInvert(const std::string &name, int value) const;
     void setColorRGBA(const std::string &name, float r, float g, float b, float a) const;
 
-    // Draw Utility
-    void drawTriangle(float xScale, float yScale, float xOffset, float yOffset, float invert, float r, float g, float b, float translateY, float
-                      translateX) const;
-    void drawRect(float xScale, float yScale, float xOffset, float yOffset, float r, float g, float b, float translateY, float translateX) const;
 };
 
 

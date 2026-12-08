@@ -1,0 +1,14 @@
+//
+// Created by Teo on 2026-12-08.
+//
+
+#ifndef RIDICULOENGINE_SHADERPROGRAM_H
+#define RIDICULOENGINE_SHADERPROGRAM_H
+
+
+class ShaderProgram {
+
+};
+
+
+#endif //RIDICULOENGINE_SHADERPROGRAM_H
