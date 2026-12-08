@@ -16,11 +16,13 @@
 #include <assimp/postprocess.h>
 
 #include "TextureLoader.h"
-#include "../stb/stb_image.h"
-#include "glm/gtc/matrix_transform.hpp"
+
 
 
 std::unordered_map<std::string, Model *> Model::cachedModels;
+
+float Model::PollTimerThreshold = 1.5f;
+float Model::CurrentPollTimer = 0.0f;
 
 Model::Model(const std::string &path) {
     loadModel(path);
@@ -45,6 +47,10 @@ void Model::draw(Shader &shader, const glm::vec3 &pos, const glm::vec3 &rotation
 }
 
 void Model::loadModel(const std::string &path) {
+    std::error_code ec;
+    lastWriteTime = std::filesystem::last_write_time(path, ec);
+    modelPath = path;
+
     Assimp::Importer importer;
     // The below call creates and assigns a scene object that stores all data related to meshes, textures, UV's, and materials.
     // The below call also abstracts away the necessity for per-file-format management we would otherwise have to do when importing a model.
@@ -65,6 +71,8 @@ void Model::loadModel(const std::string &path) {
     objModelName = scene->mRootNode->mName.C_Str();
 
     std::cout << "Loaded assimp model: " << scene->mRootNode->mName.C_Str() << std::endl;
+
+
 }
 
 /*
@@ -176,7 +184,50 @@ std::unordered_map<std::string, Model *> Model::GetModels() {
     return cachedModels;
 }
 
-std::vector<std::string> Model::GetModelFiles(std::string parentDirectory) {
+void Model::PollObjUpdates() {
+    std::string parentDir = "models";
+    std::vector<std::string> objFiles = GetModelFiles(parentDir);
+
+    for (int i = 0; i < objFiles.size(); ++i) {
+
+        // Try get a pointer to the model via the obj path
+        Model* existingModel = GetModel(objFiles[i]);
+
+        // If the file doesnt exist, we Load it, which updates the newly created object with a timestamp and a local
+        // reference to the objects own OBJ file path, after which we add the new model to the map of cachedModels.
+        if (existingModel == nullptr) {
+            Load(objFiles[i]);
+            continue;
+        }
+
+        // If the model object already exists, we check if it's become stale, meaning it has been written to more
+        // recently than our saved timestamp. If it is considered stale, we create a new model object, update
+        // the timestamp, update the cachedModels map, and finally delete the old object.
+        if (existingModel->isStale()) {
+
+            // I hate auto here but Clang keeps complaining about duplicate type names
+            auto freshModel = new Model(objFiles[i]);
+
+            // Safety-check to see that the load went through fine. If it didnt, we delete the newly created object.
+            // This might be redundant, but keeping it for now.
+            if (freshModel->meshes.empty()) {
+                // Here, we could do some form of bookkeeping to postpone further attempt of updating the model, but
+                // i'm not entirely sure how i'd potentially like to do that, so i'm not implementing it until I get
+                // some form of error result.
+
+                delete freshModel;
+                continue;
+            }
+
+            // Update the cachedModels map with the new model
+            cachedModels[objFiles[i]] = freshModel;
+            // Delete the now freed, old Model object
+            delete existingModel;
+        }
+    }
+}
+
+std::vector<std::string> Model::GetModelFiles(std::string& parentDirectory) {
     std::vector<std::string> folders;
     std::vector<std::string> files;
 
@@ -193,7 +244,7 @@ std::vector<std::string> Model::GetModelFiles(std::string parentDirectory) {
             continue;
         }
 
-        folders.push_back("models/" + entry.path().filename().string());
+        folders.push_back( parentDirectory + "/" + entry.path().filename().string());
     }
 
     for (int i = 0; i < folders.size(); ++i) {
@@ -220,10 +271,8 @@ std::vector<std::string> Model::GetModelFiles(std::string parentDirectory) {
             std::string filename = entry.path().filename().string();
             std::cout << filename << std::endl;
             std::cout << "parent directory: " << parentDirectory << ". folders[i]: " << folders[i] << ". filename: " << filename << std::endl;
-            std::string fullPath = folders[i].append("/").append(filename);
 
-            files.push_back(fullPath);
-
+            files.push_back(folders[i] + "/" + filename);
         }
 
     }
@@ -238,3 +287,11 @@ Model *Model::GetModel(const std::string &key) {
 
     return cachedModel != cachedModels.end() ? cachedModel->second : nullptr;
 }
+
+bool Model::isStale() const {
+    std::error_code ec;
+    const auto timeOnDisk = std::filesystem::last_write_time(modelPath, ec);
+
+    return !ec && timeOnDisk > lastWriteTime;
+}
+

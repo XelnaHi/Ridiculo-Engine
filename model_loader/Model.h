@@ -4,6 +4,7 @@
 
 #ifndef RIDICULOENGINE_MODEL_H
 #define RIDICULOENGINE_MODEL_H
+#include <filesystem>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -37,7 +38,12 @@ public:
     //--
     // For now, models always exist within the "models" folder, but that might change later, hence why I take in a
     // string parameter, used to start our folder/subfolder file search.
-    static std::vector<std::string> GetModelFiles(std::string parentDirectory);
+    static std::vector<std::string> GetModelFiles(std::string& parentDirectory);
+
+    static void PollObjUpdates();
+
+    static float PollTimerThreshold;
+    static float CurrentPollTimer;
 
 private:
     std::vector<Mesh> meshes;
@@ -50,6 +56,13 @@ private:
     void processNode(aiNode *node, const aiScene *scene);
 
     Mesh processMesh(aiMesh *mesh, const aiScene *scene);
+
+    // Map key
+    std::string modelPath;
+    // Used to determine if a file has been modified more recently and thus is eligible for hot reloading.
+    std::filesystem::file_time_type lastWriteTime;
+
+    [[nodiscard]] bool isStale() const;
 
     static std::unordered_map<std::string, Model *> cachedModels;
 };

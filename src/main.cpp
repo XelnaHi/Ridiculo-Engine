@@ -209,6 +209,12 @@ int main() {
         deltaTime = currentFrame - lastFrame;
         lastFrame = currentFrame;
 
+        if (Model::CurrentPollTimer >= Model::PollTimerThreshold) {
+            Model::PollObjUpdates();
+            Model::CurrentPollTimer = 0.0f;
+        }
+        Model::CurrentPollTimer += deltaTime;
+
         // Start ImGui frame
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();

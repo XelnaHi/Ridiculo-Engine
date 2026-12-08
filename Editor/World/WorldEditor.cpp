@@ -169,8 +169,8 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
             // Get all .obj files by iterating over all files within each subfolder (one layer down) in the 'models'
             // folder.
             // --
-            // string literal, so no point in passing a reference
-            std::vector<std::string> objFiles = Model::GetModelFiles("models");
+            std::string parentDir = "models";
+            std::vector<std::string> objFiles = Model::GetModelFiles(parentDir);
 
             if (!objFiles.empty()) {
                 for (auto const &objFile: objFiles) {
