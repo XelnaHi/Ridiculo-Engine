@@ -44,8 +44,6 @@ target_link_libraries(imgui PUBLIC glfw)
 
 
 add_executable(RidiculoEngine src/main.cpp external/glad/src/glad.c
-        Shader.cpp
-        Shader.h
         stb/stb_image.h
         stb/stb_image.cpp
         math_3d.h
@@ -102,6 +100,12 @@ add_executable(RidiculoEngine src/main.cpp external/glad/src/glad.c
         Editor/World/WorldEditor.h
         Editor/World/WorldEditor.CPP
         ECS/Entity/ObjectType.h
+        src/Shader.cpp
+        src/Shader.h
+        src/ShaderProgram.cpp
+        src/ShaderProgram.h
+        src/ShaderManager.cpp
+        src/ShaderManager.h
 )
 
 target_link_libraries(RidiculoEngine PRIVATE imgui)

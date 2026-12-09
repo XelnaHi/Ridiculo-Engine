@@ -11,7 +11,7 @@
 #include "../stb/stb_image.h"
 
 std::unordered_map<std::string, CachedTexture> TextureLoader::cachedTextures{};
-float TextureLoader::PollTimerThreshold = 1.5f;
+float TextureLoader::PollTimerThreshold = 5.0f;
 float TextureLoader::CurrentPollTimer = 0.0f;
 
 bool doesTextureCacheExist(std::vector<Texture> textures, std::vector<Texture> &textures_loaded);

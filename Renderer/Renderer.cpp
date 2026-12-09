@@ -4,14 +4,10 @@
 
 #include "Renderer.h"
 
-#include <iostream>
 #include <string>
-#include <glm/glm.hpp>
 
-#include "../custom_obj_loader/CustomMesh.h"
 #include "../custom_obj_loader/OBJLoader.h"
 #include "glm/gtc/matrix_transform.hpp"
-#include "../Shader.h"
 #include "../model_loader/Model.h"
 #include "glm/gtc/type_ptr.hpp"
 #include "../GameState/GameState.h"
@@ -19,8 +15,8 @@
 #include "../Camera/Camera.h"
 #include "../Config/Config.h"
 #include "../ECS/Systems/RenderSystem.h"
-#include "../Levels/LevelManager.h"
-
+#include "../src/ShaderManager.h"
+#include "../src/Shader.h"
 
 int Renderer::drawCalls = 0;
 
@@ -34,26 +30,21 @@ void Renderer::LoadObj(const std::string &path) {
 
 
 
-void Renderer::Render(const GLint viewportWidth, const int playerIndex, Camera &camera,
-                      std::map<std::string, Shader> &shaderMap, RenderSystem& renderSystem) {
-
-
+void Renderer::Render(const GLint viewportWidth, const int playerIndex, Camera &camera, RenderSystem& renderSystem) {
     glViewport(viewportWidth * playerIndex, 0, viewportWidth, Config::SCR_HEIGHT);
 
     glm::mat4 view = GameState::players[playerIndex].player->camera.GetViewMatrix();
 
-    for (auto &[name, shader]: Shader::shaderMap) {
-        shader.use();
-        glUniformMatrix4fv(glGetUniformLocation(shader.ID, "u_view"), 1, GL_FALSE, glm::value_ptr(view));
+    glm::mat4 projection = camera.GetProjectionMatrix(static_cast<float>(viewportWidth) / Config::SCR_HEIGHT);
+    for (auto &[name, program] : ShaderManager::programs) {
+        program.use();
+
+        glUniformMatrix4fv(glGetUniformLocation(program.ID, "u_view"), 1, GL_FALSE, glm::value_ptr(view));
+        glUniformMatrix4fv(glGetUniformLocation(program.ID, "u_projection"), 1, GL_FALSE, glm::value_ptr(projection));
+        glUniform3f(glGetUniformLocation(program.ID, "lightDirection"), -0.2f, -0.5f, -0.5f);
+        glUniform3f(glGetUniformLocation(program.ID, "lightColor"), 0.5f, 1.0f, 1.0f);
     }
 
-    glm::mat4 projection = camera.GetProjectionMatrix(static_cast<float>(viewportWidth) / Config::SCR_HEIGHT);
-    for (auto &[name, shader]: shaderMap) {
-        shader.use();
-        // Apply projection for all shaders
-        glUniformMatrix4fv(glGetUniformLocation(shader.ID, "u_projection"),
-                           1, GL_FALSE, glm::value_ptr(projection));
-    }
 
     // Set the matrices to identity matrices in order to give them clean slates. If we dont, we risk using old matrix values
     // which can skew our transformation matrices as we start applying translation, rotation and scale.
@@ -80,7 +71,7 @@ void Renderer::Render(const GLint viewportWidth, const int playerIndex, Camera &
 
 
     // Can be considered a "render pass" - Martin
-    Shader &combinedShader = Shader::shaderMap.at("CombinedShader");
-    renderSystem.Draw(combinedShader, playerIndex);
+    ShaderProgram &program = ShaderManager::GetProgram("CombinedShader");
+    renderSystem.Draw(program, playerIndex);
 
 }

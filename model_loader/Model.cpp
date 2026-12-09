@@ -8,7 +8,6 @@
 #include <iostream>
 #include <ostream>
 
-#include "../Shader.h"
 #include "./Mesh.h"
 
 #include <assimp/Importer.hpp>
@@ -16,12 +15,12 @@
 #include <assimp/postprocess.h>
 
 #include "TextureLoader.h"
-
+#include "../src/ShaderProgram.h"
 
 
 std::unordered_map<std::string, Model *> Model::cachedModels;
 
-float Model::PollTimerThreshold = 1.5f;
+float Model::PollTimerThreshold = 5.0f;
 float Model::CurrentPollTimer = 0.0f;
 
 Model::Model(const std::string &path) {
@@ -39,10 +38,10 @@ Model *Model::Load(const std::string &path) {
     return model;
 }
 
-void Model::draw(Shader &shader, const glm::vec3 &pos, const glm::vec3 &rotation, const glm::vec3 &scale,
+void Model::draw(ShaderProgram &program, const glm::vec3 &pos, const glm::vec3 &rotation, const glm::vec3 &scale,
                  unsigned int overrideDiffuseID) {
     for (unsigned int i = 0; i < meshes.size(); i++) {
-        meshes[i].draw(shader, pos, rotation, scale, overrideDiffuseID);
+        meshes[i].draw(program, pos, rotation, scale, overrideDiffuseID);
     }
 }
 

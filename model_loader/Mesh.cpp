@@ -5,7 +5,8 @@
 #include "Mesh.h"
 
 #include "glad/glad.h"
-#include "../Shader.h"
+#include "../src/Shader.h"
+#include "../src/ShaderProgram.h"
 #include "glm/gtc/matrix_transform.hpp"
 #include "glm/gtc/type_ptr.hpp"
 
@@ -41,13 +42,13 @@ Mesh::Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std:
     uniform sampler2D texture_specular1;
     uniform sampler2D texture_specular2;
  */
-void Mesh::draw(Shader &shader, const glm::vec3 &pos, const glm::vec3& rot, const glm::vec3 &scale,
+void Mesh::draw(ShaderProgram &program, const glm::vec3 &pos, const glm::vec3& rot, const glm::vec3 &scale,
                 unsigned int overrideDiffuseID) {
     unsigned int diffuseNr = 1;
     unsigned int specularNr = 1;
     unsigned int normalNr = 1;
 
-    shader.use();
+    program.use();
 
     glm::mat4 model(1.0f);
     model = glm::translate(model, pos);
@@ -55,7 +56,7 @@ void Mesh::draw(Shader &shader, const glm::vec3 &pos, const glm::vec3& rot, cons
     model = glm::rotate(model, glm::radians(rot.x), glm::vec3(1, 0, 0));
     model = glm::rotate(model, glm::radians(rot.z), glm::vec3(0, 0, 1));
     model = glm::scale(model, scale);
-    glUniformMatrix4fv(glGetUniformLocation(shader.ID, "u_model"), 1, GL_FALSE, glm::value_ptr(model));
+    glUniformMatrix4fv(glGetUniformLocation(program.ID, "u_model"), 1, GL_FALSE, glm::value_ptr(model));
 
 
     for (int i = 0; i < textures.size(); ++i) {
@@ -74,7 +75,7 @@ void Mesh::draw(Shader &shader, const glm::vec3 &pos, const glm::vec3& rot, cons
         }
 
         // Apparently string concatenation casts the result to a c-style string.
-        shader.setInt(name + number, i);
+        program.setInt(name + number, i);
 
         // Here we specify which texture handle goes into the previously activated texture unit. I gather that the reason we have to do this for textures, but not for, say, VBO's, is that which VBO is bound is a global state limited to a single "slot", while textures can be bound to 1 of at least 16 texture slots (depends on the driver).
         if (name == "texture_diffuse" && overrideDiffuseID != 0) {

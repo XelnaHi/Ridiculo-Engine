@@ -10,7 +10,8 @@
 
 #include <glm/glm.hpp>
 
-#include "assimp/types.h"
+#include "../src/ShaderProgram.h"
+
 
 class Shader;
 
@@ -42,7 +43,8 @@ public:
 
     Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices, std::vector<Texture> textures);
 
-    void draw(Shader& shader, const glm::vec3& pos, const glm::vec3& rot, const glm::vec3& scale = glm::vec3(1.0f), unsigned int overrideDiffuseID = 0);
+    void draw(ShaderProgram & program, const glm::vec3 &pos, const glm::vec3 &rot, const glm::vec3 &scale = glm::vec3(1.0f), unsigned int
+              overrideDiffuseID = 0);
 
     private:
     // Render data
