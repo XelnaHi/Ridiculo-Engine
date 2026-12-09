@@ -5,7 +5,7 @@
 #include "CustomMesh.h"
 
 #include "../Renderer/Renderer.h"
-#include "../Shader.h"
+#include "../src/Shader.h"
 #include "glad/glad.h"
 
 void CustomMesh::Render() {

@@ -7,7 +7,7 @@
 #include <filesystem>
 
 #include "glad/glad.h"
-
+#include <string>
 
 class Shader {
 public:
@@ -15,14 +15,14 @@ public:
     Shader(GLenum type, const char* shaderPath);
 
     GLenum type;
-    std::filesystem::file_time_type lastModified;
-    bool isDirty;
+    std::filesystem::file_time_type last_modified;;
+    bool is_dirty;
     std::string path;
     std::string name;
     std::string source;
-    GLuint pos;
+    GLuint pos = 0;
 
-
+bool Compile();
 
 };
 

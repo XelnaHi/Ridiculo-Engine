@@ -12,7 +12,7 @@
 #include "imgui.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
-#include "../Shader.h"
+#include "ShaderManager.h"
 #include "assimp/version.h"
 #include "../Camera/Camera.h"
 #include "../Config/Config.h"
@@ -168,8 +168,8 @@ int main() {
     rotSysSig.set(gCoordinator.GetComponentType<RotationComponent>());
     gCoordinator.SetSystemSignature<RotationSystem>(rotSysSig);
 
-    Shader::InitShaders();
 
+    ShaderManager::Init();
 
     const Bindings bindings_p1 = {GLFW_KEY_W, GLFW_KEY_S, GLFW_KEY_D, GLFW_KEY_A, GLFW_KEY_Q, GLFW_KEY_E};
 
@@ -217,6 +217,7 @@ int main() {
         Model::CurrentPollTimer += deltaTime;
 
         TextureLoader::PollTextureUpdates(deltaTime);
+        ShaderManager::PollShaderUpdate(deltaTime);
 
         // Start ImGui frame
         ImGui_ImplOpenGL3_NewFrame();
@@ -240,7 +241,7 @@ int main() {
         // I hate passing RenderSystem like this
         WorldEditor::ShowWorldWindow();
         for (int i = 0; i < GameState::players.size(); ++i) {
-            Renderer::Render(viewportWidth, i, GameState::players[i].player->camera, Shader::shaderMap, *renderSystem);
+            Renderer::Render(viewportWidth, i, GameState::players[i].player->camera, *renderSystem);
         }
 
 

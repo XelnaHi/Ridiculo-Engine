@@ -5,11 +5,11 @@
 #ifndef RIDICULOENGINE_DRAWSYSTEM_H
 #define RIDICULOENGINE_DRAWSYSTEM_H
 #include "System.h"
-#include "../../Shader.h"
 #include "../Components/ModelComponent.h"
 #include "../Components/TransformComponent.h"
 #include "../Coordinator/Coordinator.h"
 #include "../../model_loader/Model.h"
+#include "../../src/ShaderProgram.h"
 #include "../Components/TextureComponent.h"
 #include "../Components/PlayerComponent.h"
 
@@ -17,7 +17,7 @@ extern Coordinator gCoordinator;
 
 class RenderSystem : public System {
 public:
-    void Draw(Shader &shader, int playerID) {
+    void Draw(ShaderProgram &program, int playerID) {
         for (auto entity: mEntities) {
             yaw = 0.0f;
 
@@ -41,7 +41,7 @@ public:
             Model *model = Model::GetModel(modelComp.modelName);
 
             if (model) {
-                model->draw(shader, transform.Position, transform.Rotation, transform.Scale, overrideDiffuseID);
+                model->draw(program, transform.Position, transform.Rotation, transform.Scale, overrideDiffuseID);
             }
         }
     }

@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "Mesh.h"
+#include "../src/ShaderProgram.h"
 #include "assimp/scene.h"
 
 
@@ -22,7 +23,7 @@ public:
 
     static Model *Load(const std::string &path);
 
-    void draw(Shader &shader, const glm::vec3 &pos, const glm::vec3 &rot,
+    void draw(ShaderProgram & program, const glm::vec3 &pos, const glm::vec3 &rotation,
               const glm::vec3 &scale, unsigned int overrideDiffuseID = 0);
 
     std::string objModelName;
