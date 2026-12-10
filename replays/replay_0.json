@@ -1,0 +1,3105 @@
+{
+    "name": "replay_5",
+    "playerCount": 2,
+    "frameCount": 162,
+    "playerStarts": [
+        {
+            "position": [
+                -3.778687000274658,
+                0.13148899376392365,
+                14.462745666503906
+            ],
+            "yaw": -85.32411193847656,
+            "pitch": 0.0
+        },
+        {
+            "position": [
+                3.0,
+                0.0,
+                10.0
+            ],
+            "yaw": -90.0,
+            "pitch": 0.0
+        }
+    ],
+    "frames": [
+        {
+            "dt": 0.029043197631835938,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02054119110107422,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03429698944091797,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029334068298339844,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.032245635986328125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.033074378967285156,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.016633033752441406,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02275848388671875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.026947021484375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.019498825073242188,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.017238616943359375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03242015838623047,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.014584541320800781,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.027744293212890625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.023992538452148438,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.01608753204345703,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.022025108337402344,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02741718292236328,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.015390396118164063,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03319740295410156,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.023456573486328125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.023822784423828125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.024529457092285156,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02552318572998047,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.027060508728027344,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02319812774658203,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.030753135681152344,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.0277099609375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.017431259155273438,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02839946746826172,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.01634979248046875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03583526611328125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.011767387390136719,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.025748252868652344,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03168487548828125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03098297119140625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.017006874084472656,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.030272483825683594,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02762126922607422,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.026167869567871094,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03675556182861328,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029344558715820313,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.01630115509033203,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.030382156372070313,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.027237892150878906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.025948524475097656,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.036782264709472656,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029079437255859375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.011967658996582031,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02396392822265625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.031189918518066406,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.012359619140625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.036126136779785156,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.01943206787109375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03132343292236328,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.017470359802246094,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.01937580108642578,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03110218048095703,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.016068458557128906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.033722877502441406,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.013522148132324219,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.04021263122558594,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.022745132446289063,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.013516426086425781,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029058456420898438,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.0204315185546875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02939128875732422,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.025493621826171875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029680252075195313,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02845478057861328,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.0152740478515625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.030838966369628906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.015409469604492188,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03940773010253906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.032395362854003906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.012859344482421875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.031228065490722656,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.016928672790527344,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03729534149169922,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.011425018310546875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.025574684143066406,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029928207397460938,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.013909339904785156,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03206825256347656,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.019387245178222656,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03425025939941406,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.011774063110351563,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02606678009033203,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029297828674316406,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.011232376098632813,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.025403976440429688,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.030651092529296875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.031357765197753906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03867530822753906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.039908409118652344,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.0260162353515625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.033288002014160156,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03154563903808594,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029479026794433594,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.0382080078125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03387165069580078,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.014407157897949219,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.028474807739257813,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.01703166961669922,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.01556396484375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.026153564453125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03261375427246094,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.034881591796875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.035491943359375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.027011871337890625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.010471343994140625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.026464462280273438,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029638290405273438,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.010558128356933594,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.022510528564453125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03324413299560547,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.010896682739257813,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.026050567626953125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03146934509277344,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03082752227783203,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.024062156677246094,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.026918411254882813,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.01110076904296875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.038407325744628906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.012236595153808594,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.032077789306640625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.032538414001464844,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02039813995361328,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.037034034729003906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.012555122375488281,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.032990455627441406,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.019254684448242188,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.04120635986328125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.0294342041015625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03301715850830078,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03661346435546875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02950286865234375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03278350830078125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.012087821960449219,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.031495094299316406,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.029595375061035156,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02759838104248047,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03788566589355469,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.013857841491699219,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.0308380126953125,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.028537750244140625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.030648231506347656,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.021361351013183594,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.035228729248046875,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.011053085327148438,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": -1.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.030747413635253906,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 1.0,
+                    "yaw": 1.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.027876853942871094,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03483295440673828,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03125286102294922,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03498268127441406,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.0300140380859375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02601146697998047,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.04055213928222656,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.018489837646484375,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.03226470947265625,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.02354717254638672,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        },
+        {
+            "dt": 0.026137351989746094,
+            "inputs": [
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                },
+                {
+                    "moveX": 0.0,
+                    "moveY": 0.0,
+                    "moveZ": 0.0,
+                    "yaw": 0.0,
+                    "pitch": 0.0
+                }
+            ]
+        }
+    ]
+}

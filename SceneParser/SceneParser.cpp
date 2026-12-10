@@ -143,8 +143,6 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             gCoordinator.AddComponent(player, ModelComponent(model));
             level.entities.push_back(player);
 
-            ReplayManager::OriginalPlayerPositions.push_back(transform);
-
             playerId++;
         }
     }

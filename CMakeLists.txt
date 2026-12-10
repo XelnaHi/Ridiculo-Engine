@@ -108,6 +108,10 @@ add_executable(RidiculoEngine src/main.cpp external/glad/src/glad.c
         src/ShaderManager.h
         Replay/ReplayManager.cpp
         Replay/ReplayManager.h
+        Utility/FileUtility.cpp
+        Utility/FileUtility.h
+        Editor/Replays/ReplayEditor.cpp
+        Editor/Replays/ReplayEditor.h
 )
 
 target_link_libraries(RidiculoEngine PRIVATE imgui)
@@ -120,5 +124,6 @@ target_link_libraries(imgui_examples PRIVATE imgui OpenGL::GL)
 
 # ---- Ridiculo Engine Executable ----
 target_include_directories(RidiculoEngine PRIVATE external/glad/include external)
+target_include_directories(RidiculoEngine PRIVATE external/nlohmann)
 target_link_libraries(RidiculoEngine PRIVATE glfw assimp::assimp)
 

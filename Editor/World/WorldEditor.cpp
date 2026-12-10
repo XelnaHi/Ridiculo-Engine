@@ -127,7 +127,6 @@ void WorldEditor::ShowWorldWindow(bool *p_open) {
                         const bool isSelected = (mc.modelName == path);
 
                         if (ImGui::Selectable(path.c_str(), isSelected)) {
-                            std::cout << "mc.ModelName: " << mc.modelName << ", path: " << path << std::endl;
                             mc.modelName = path;
                             worldEntities.back().modelPath = path;
                         }

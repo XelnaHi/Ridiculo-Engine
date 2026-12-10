@@ -34,6 +34,7 @@
 #include "../ECS/Systems/PositionSyncSystem.h"
 #include "../ECS/Systems/RenderSystem.h"
 #include "../ECS/Systems/RotationSystem.h"
+#include "../Editor/Replays/ReplayEditor.h"
 #include "../Editor/World/WorldEditor.h"
 #include "../model_loader/TextureLoader.h"
 #include "../Replay/ReplayManager.h"
@@ -224,6 +225,7 @@ int main() {
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
+        ImGui::DockSpaceOverViewport(0, ImGui::GetMainViewport(), ImGuiDockNodeFlags_PassthruCentralNode);
         // ImGui::ShowDemoWindow();
 
 
@@ -237,6 +239,7 @@ int main() {
             }
             if (ReplayManager::RecorderMode == RecorderMode::RECORDING) {
                 ReplayManager::ReplayInputs.push_back({deltaTime, input});
+                ReplayManager::ReplayFileSaveFormat.ReplayInputs.push_back({deltaTime, input});
             }
 
             if (ReplayManager::RecorderMode == RecorderMode::PLAYBACK) {
@@ -254,6 +257,7 @@ int main() {
 
         // I hate passing RenderSystem like this
         WorldEditor::ShowWorldWindow();
+        ReplayEditor::Show();
         for (int i = 0; i < GameState::players.size(); ++i) {
             Renderer::Render(viewportWidth, i, GameState::players[i].player->camera, *renderSystem);
         }

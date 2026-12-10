@@ -65,4 +65,8 @@ static void key_callback(GLFWwindow *window, int key, int scancode, int action, 
     if (key == GLFW_KEY_G && action == GLFW_PRESS) {
         ReplayManager::ExitReplay();
     }
+
+    if (key == GLFW_KEY_L && action == GLFW_PRESS) {
+        ReplayManager::SaveReplayFile();
+    }
 }
