@@ -19,6 +19,8 @@ public:
             const glm::vec3 cameraPos = cam.Position;
             const glm::vec3 cameraRot = cam.Front;
 
+            std::cout << "Camera Position: (" << cameraPos.x << ", " << cameraPos.y << ", " << cameraPos.z << ")" << ". Rotation: (" << cameraRot.x << ", " << cameraRot.y << ", " << cameraRot.z << ")" << std::endl;
+
             auto &transform = gCoordinator.GetComponent<TransformComponent>(entity);
             transform.Position = cameraPos;
 

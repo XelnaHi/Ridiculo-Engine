@@ -6,6 +6,7 @@
 #include "../ECS/Systems/RenderSystem.h"
 #include "../GameState/GameState.h"
 #include "../Levels/LevelManager.h"
+#include "../Replay/ReplayManager.h"
 
 static void key_callback(GLFWwindow *window, int key, int scancode, int action, int mods);
 
@@ -32,11 +33,6 @@ static void key_callback(GLFWwindow *window, int key, int scancode, int action, 
         glfwSetWindowShouldClose(window, GLFW_TRUE);
     }
 
-    // TODO: refactor how perspective/orthographic is handled
-    // if (key == GLFW_KEY_1 && action == GLFW_PRESS) {
-    //     Renderer::isPerspective = !Renderer::isPerspective;
-    //     Renderer::isProjectionDirty = true;
-    // }
 
     if (key == GLFW_KEY_1 && action == GLFW_PRESS) {
         LevelManager::SwitchLevel(0, input->GetRenderSystem());
@@ -56,5 +52,17 @@ static void key_callback(GLFWwindow *window, int key, int scancode, int action, 
 
     if (key == GLFW_KEY_X && action == GLFW_PRESS) {
         GameState::AddPlayer(window);
+    }
+
+    if (key == GLFW_KEY_R && action == GLFW_PRESS) {
+        ReplayManager::StartOrStopRecording();
+    }
+
+    if (key == GLFW_KEY_T && action == GLFW_PRESS) {
+        ReplayManager::StartReplay();
+    }
+
+    if (key == GLFW_KEY_G && action == GLFW_PRESS) {
+        ReplayManager::ExitReplay();
     }
 }

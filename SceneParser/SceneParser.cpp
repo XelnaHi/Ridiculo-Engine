@@ -22,6 +22,7 @@
 #include "../Editor/World/WorldEditor.h"
 #include "../model_loader/Model.h"
 #include "../model_loader/TextureLoader.h"
+#include "../Replay/ReplayManager.h"
 
 extern Coordinator gCoordinator;
 
@@ -141,6 +142,8 @@ Level *SceneParser::ParseLevel(unsigned int id, const std::string &levelFilepath
             gCoordinator.AddComponent(player, PlayerComponent(playerId));
             gCoordinator.AddComponent(player, ModelComponent(model));
             level.entities.push_back(player);
+
+            ReplayManager::OriginalPlayerPositions.push_back(transform);
 
             playerId++;
         }

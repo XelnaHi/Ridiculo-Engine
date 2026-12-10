@@ -36,7 +36,7 @@ add_library(imgui STATIC
         ${IMGUI_DIR}/imgui_demo.cpp
         ${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
         ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
-        )
+)
 
 target_include_directories(imgui PUBLIC ${IMGUI_DIR} ${IMGUI_DIR}/backends)
 target_link_libraries(imgui PUBLIC glfw)
@@ -106,6 +106,8 @@ add_executable(RidiculoEngine src/main.cpp external/glad/src/glad.c
         src/ShaderProgram.h
         src/ShaderManager.cpp
         src/ShaderManager.h
+        Replay/ReplayManager.cpp
+        Replay/ReplayManager.h
 )
 
 target_link_libraries(RidiculoEngine PRIVATE imgui)

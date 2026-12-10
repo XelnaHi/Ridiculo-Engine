@@ -36,6 +36,7 @@
 #include "../ECS/Systems/RotationSystem.h"
 #include "../Editor/World/WorldEditor.h"
 #include "../model_loader/TextureLoader.h"
+#include "../Replay/ReplayManager.h"
 
 
 void error_callback(int error, const char *description);
@@ -230,7 +231,20 @@ int main() {
 
         for (unsigned int i = 0; i < GameState::players.size(); i++) {
             PlayerInput input = GameState::players[i].controller.PollInput(inputSystem);
-            GameState::players[i].player->update(input, deltaTime);
+
+            if (ReplayManager::RecorderMode == RecorderMode::RECORDING || ReplayManager::RecorderMode == RecorderMode::IDLE) {
+                GameState::players[i].player->update(input, deltaTime);
+            }
+            if (ReplayManager::RecorderMode == RecorderMode::RECORDING) {
+                ReplayManager::ReplayInputs.push_back({deltaTime, input});
+            }
+
+            if (ReplayManager::RecorderMode == RecorderMode::PLAYBACK) {
+                if (ReplayManager::ReplayPosition < ReplayManager::ReplayInputs.size()) {
+                    PlayerInput replayInput = ReplayManager::ReplayInputs[ReplayManager::ReplayPosition++].playerInput;
+                    GameState::players[i].player->update(replayInput, deltaTime);
+                }
+            }
         }
         rotationSystem->RotateHorizontally(deltaTime);
         positionSyncSystem->SyncPositions(deltaTime);

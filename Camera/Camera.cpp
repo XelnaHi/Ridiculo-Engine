@@ -6,23 +6,21 @@
 
 #include <iostream>
 
-#include "../Config/Config.h"
 #include "../GameState/GameState.h"
-#include "../Renderer/Renderer.h"
 #include "glm/gtc/type_ptr.hpp"
 
 bool Camera::isPerspective = false;
 bool Camera::isProjectionDirty = true;
 
 Camera::Camera(glm::vec3 position, glm::vec3 up, float yaw, float pitch)
-    : Front(glm::vec3(0.0f, 0.0f, -1.0f)),
-      MovementSpeed(SPEED),
+    : MovementSpeed(SPEED),
       TurnSpeed(TURNSPEED),
       MouseSensitivity(SENSITIVITY), Zoom(ZOOM) {
     Position = position;
     WorldUp = up;
     Yaw = yaw;
     Pitch = pitch;
+    std::cout << "CAMERA INIT: YAW: " << Yaw << ", PITCH: " << Pitch << std::endl;
     updateCameraVectors();
 }
 

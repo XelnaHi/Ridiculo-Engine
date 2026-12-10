@@ -268,7 +268,6 @@ std::vector<std::string> Model::GetModelFiles(const std::string& parentDirectory
             // if (!cachedModels.contains())
             std::string filename = entry.path().filename().string();
             std::cout << filename << std::endl;
-            std::cout << "parent directory: " << parentDirectory << ". folders[i]: " << folders[i] << ". filename: " << filename << std::endl;
 
             files.push_back(folders[i] + "/" + filename);
         }
